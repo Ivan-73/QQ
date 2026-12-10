@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weiyun - Облачное хранилище</title>
+    <style>
+        /* Базовые стили светлой темы */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        /* Левое боковое меню */
+        .sidebar {
+            width: 220px;
+            background-color: #f7f7f7;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+        }
+
+        .logo-container {
+            padding: 0 20px 20px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            background-color: #0099ff; /* Заглушка для логотипа */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* Поиск в меню */
+        .sidebar-search {
+            margin: 0 15px 15px 15px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 6px 10px;
+        }
+
+        .sidebar-search input {
+            border: none;
+            outline: none;
+            width: 100%;
+            margin-left: 5px;
+            font-size: 12px;
+            color: #333;
+        }
+        .sidebar-search input::placeholder { color: #aaa; }
+
+        /* Пункты меню */
+        .menu-section {
+            padding: 5px 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            color: #555;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 13px;
+        }
+
+        .menu-item:hover {
+            background-color: #ebebeb;
+        }
+
+        .menu-item.active {
+            background-color: #e6f2ff;
+            color: #0099ff;
+            font-weight: bold;
+        }
+
+        .menu-item .icon {
+            width: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Разделители */
+        .divider {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 10px 15px;
+        }
+
+        /* Нижняя часть меню (объем хранилища) */
+        .storage-info {
+            margin-top: auto;
+            padding: 15px 20px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #888;
+            font-size: 11px;
+        }
+
+        .storage-info .upgrade-btn {
+            color: #0099ff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Основная область */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Верхняя панель (Шапка) */
+        .top-header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .top-left-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-primary:hover { background-color: #0069d9; }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-secondary:hover { background-color: #e0e0e0; }
+
+        /* Баннер справа */
+        .promo-banner {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-right: 20px;
+        }
+
+        .promo-text {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .btn-promo {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-promo:hover { background-color: #000; }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 8px;
+            background-color: red;
+            border-radius: 50%;
+            border: 1px solid #fff;
+        }
+
+        /* Панель с фильтрами */
+        .filter-bar {
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .view-toggle {
+            color: #888;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Пустое состояние (Центральная область) */
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            color: #888;
+            margin-top: -100px; /* Небольшой сдвиг вверх для визуального баланса */
+        }
+
+        /* Векторная имитация пустого файла */
+        .empty-icon-doc {
+            width: 80px;
+            height: 100px;
+            background-color: #f4f6f8;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .empty-icon-doc::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            border-width: 0 25px 25px 0;
+            border-style: solid;
+            border-color: #e0e4e8 #ffffff;
+        }
+
+        .empty-text-title {
+            font-size: 16px;
+            color: #333;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .empty-text-desc {
+            font-size: 13px;
+            color: #888;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Левое меню -->
+    <div class="sidebar">
+        <div class="logo-container">
+            <div class="logo-img">☁</div>
+            <div class="logo-text">Weiyun</div>
+        </div>
+
+        <div class="sidebar-search">
+            <span style="color:#aaa;">🔍</span>
+            <input type="text" placeholder="Поиск">
+        </div>
+
+        <div class="menu-section">
+            <div class="menu-item">
+                <span class="icon">🕒</span> Недавние
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="menu-section">
+            <div class="menu-item active">
+                <span class="icon">📁</span> Все файлы
+            </div>
+            <div class="menu-item">
+                <span class="icon">📄</span> Документы
+            </div>
+            <div class="menu-item">
+                <span class="icon">🖼</span> Изображения
+            </div>
+            <div class="menu-item">
+                <span class="icon">🎬</span> Видео
+            </div>
+            <div class="menu-item">
+                <span class="icon">🎵</span> Музыка
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="menu-section">
+            <div class="menu-item">
+                <span class="icon">📸</span> Фото
+            </div>
+            <div class="menu-item">
+                <span class="icon">📝</span> Заметки
+            </div>
+            <div class="menu-item">
+                <span class="icon">👥</span> Общие папки
+            </div>
+            <div class="menu-item">
+                <span class="icon">🛡</span> Сейф
+            </div>
+            <div class="menu-item">
+                <span class="icon">⭐</span> Избранное
+            </div>
+            <div class="menu-item">
+                <span class="icon">🔗</span> Поделиться ссылкой
+            </div>
+            <div class="menu-item">
+                <span class="icon">🗑</span> Корзина
+            </div>
+        </div>
+
+        <!-- Информация о хранилище -->
+        <div class="storage-info">
+            <span>Использовано 0 Б / 5 ГБ</span>
+            <span class="upgrade-btn">Расширить ></span>
+        </div>
+    </div>
+
+    <!-- Основная область -->
+    <div class="main-content">
+        
+        <!-- Верхняя панель -->
+        <div class="top-header">
+            <div class="top-left-actions">
+                <button class="btn-primary">
+                    <span>⬆</span> Загрузить
+                </button>
+                <button class="btn-secondary">
+                    <span>＋</span> Создать
+                </button>
+            </div>
+
+            <div class="promo-banner">
+                <span class="promo-text">Большая распродажа! Супер-скидка: 3 года + 1 год в подарок</span>
+                <button class="btn-promo">Оформить сейчас</button>
+            </div>
+
+            <div class="user-avatar">
+                🐧
+                <div class="notification-dot"></div>
+            </div>
+        </div>
+
+        <!-- Панель фильтра -->
+        <div class="filter-bar">
+            <div class="filter-title">Все</div>
+            <div class="view-toggle">⊞</div>
+        </div>
+
+        <!-- Пустое состояние -->
+        <div class="empty-state">
+            <div class="empty-icon-doc"></div>
+            <div class="empty-text-title">Файлов пока нет</div>
+            <div class="empty-text-desc">Нажмите кнопку «Загрузить» в левом верхнем углу, чтобы добавить файлы</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

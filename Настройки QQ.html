@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки QQ - Общие</title>
+    <style>
+        /* Базовые стили и сброс */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+
+        body {
+            background-color: #181818;
+            color: #d1d1d1;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        /* Боковая панель */
+        .sidebar {
+            width: 220px;
+            background-color: #202020;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #2a2a2a;
+            padding-top: 10px;
+        }
+
+        .sidebar-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #a0a0a0;
+            transition: background 0.2s;
+        }
+
+        .sidebar-item:hover {
+            background-color: #2a2a2a;
+        }
+
+        .sidebar-item.active {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            border-left: 3px solid #0099ff;
+            padding-left: 17px;
+        }
+
+        .sidebar-item svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 12px;
+            fill: currentColor;
+        }
+
+        /* Основная область */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #181818;
+        }
+
+        .header {
+            padding: 20px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+            padding-right: 15px; /* Место под скроллбар */
+        }
+
+        /* Стили скроллбара */
+        .scroll-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        .scroll-area::-webkit-scrollbar-track {
+            background: #181818;
+        }
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        .scroll-area::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Группы настроек */
+        .section-title {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .settings-group {
+            background-color: #222222;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .setting-title {
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        .setting-desc {
+            color: #777;
+            font-size: 11px;
+        }
+
+        .setting-desc a {
+            color: #0099ff;
+            text-decoration: none;
+        }
+
+        /* Переключатели (Toggle) */
+        .toggle {
+            position: relative;
+            width: 40px;
+            height: 22px;
+            background-color: #444;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+
+        .toggle.on {
+            background-color: #0078d4;
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background-color: #fff;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle.on::after {
+            transform: translateX(18px);
+        }
+
+        /* Кнопки */
+        .btn {
+            background-color: transparent;
+            border: 1px solid #555;
+            color: #ccc;
+            padding: 6px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        /* Выпадающие списки */
+        .select {
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            color: #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        /* Ползунок */
+        .slider-container {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            gap: 15px;
+            padding: 10px 0;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #444;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            cursor: pointer;
+            box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.3);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 11px;
+            color: #888;
+            margin-top: -5px;
+        }
+
+        /* Макеты интерфейса (Превью) */
+        .layout-options {
+            display: flex;
+            gap: 15px;
+            padding: 10px 0;
+        }
+
+        .layout-box {
+            width: 100px;
+            height: 70px;
+            background-color: #2a2a2a;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .layout-box.active {
+            border-color: #0078d4;
+            background-color: #333;
+        }
+
+        /* Имитация схемы макета */
+        .layout-box::before {
+            content: '';
+            display: block;
+            width: 80%;
+            height: 80%;
+            background-color: #444;
+            border-radius: 2px;
+        }
+
+        .layout-box.classic::before {
+            width: 60%;
+        }
+
+        .theme-options {
+            display: flex;
+            gap: 15px;
+            padding: 10px 0;
+        }
+
+        .theme-box {
+            width: 80px;
+            height: 50px;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .theme-box.light { background-color: #f0f0f0; }
+        .theme-box.dark { background-color: #333; }
+        .theme-box.system { 
+            background: linear-gradient(90deg, #f0f0f0 50%, #333 50%); 
+        }
+
+        .theme-box.active {
+            border-color: #0078d4;
+        }
+
+        .link-text {
+            color: #0099ff;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Боковая панель -->
+    <div class="sidebar">
+        <div class="sidebar-item active">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+            Общие
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            Уведомления
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+            Управление хранилищем
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+            Аудио/Видео звонки
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+            Горячие клавиши
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            Разрешения
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            Настройки входа
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+            Привязка и авторизация
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            Супер-палитра
+        </div>
+        <div class="sidebar-item">
+            <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+            О QQ
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="header">Общие</div>
+        
+        <div class="scroll-area">
+            
+            <!-- Секция: Файлы -->
+            <div class="section-title">Файлы</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Показывать всплывающее окно Flash Transfer при перетаскивании файлов</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Открывать локальные документы встроенным просмотрщиком</span>
+                        <span class="setting-desc">Поддержка doc, docx, xls, xlsx, ppt, pptx, pdf, txt и др.</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Открывать онлайн-документы встроенным просмотрщиком</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Скриншоты и запись экрана -->
+            <div class="section-title">Скриншоты и запись экрана</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Автоматически сохранять локально</span>
+                        <span class="setting-desc">После создания скриншота/записи автоматически сохранять копию на устройство.</span>
+                    </div>
+                    <div class="toggle"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Сохранять скриншоты и записи экрана в</span>
+                        <span class="setting-desc">C:\Users\FILIP\Downloads</span>
+                    </div>
+                    <button class="btn">Изменить путь</button>
+                </div>
+            </div>
+
+            <!-- Секция: Главная панель -->
+            <div class="section-title">Главная панель</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Автоматически скрывать при прикреплении к краю рабочего стола</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Показывать иконку QQ на панели задач</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">При закрытии QQ</span>
+                    </div>
+                    <select class="select">
+                        <option>Свернуть в трей</option>
+                        <option>Полностью закрыть</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Секция: Просмотр -->
+            <div class="section-title">Просмотр</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Открывать веб-страницы в браузере по умолчанию</span>
+                    </div>
+                    <div class="toggle"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Верхние инструменты -->
+            <div class="section-title">Верхние инструменты</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Погода</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Мини-окно</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Персонализация -->
+            <div class="section-title">Персонализация</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Пузырьки чата</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Значок</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Обновление ПО -->
+            <div class="section-title">Обновление ПО</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Автоматически устанавливать QQ при выходе новой версии</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Размер шрифта -->
+            <div class="section-title">Размер шрифта</div>
+            <div class="settings-group" style="padding: 15px 20px;">
+                <input type="range" min="1" max="100" value="25" class="slider" id="fontSizeSlider">
+                <div class="slider-labels">
+                    <span>Мелкий</span>
+                    <span>Стандарт</span>
+                    <span>Крупный</span>
+                </div>
+            </div>
+
+            <!-- Секция: Системные настройки -->
+            <div class="section-title">Системные настройки</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Отправка файлов через контекстное меню иконки QQ на рабочем столе</span>
+                        <span class="setting-desc">Добавить «Отправить через QQ» в контекстное меню для отправки на телефон/друзьям или открытия Flash Transfer</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Другое -->
+            <div class="section-title">Другое</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Эффект прозрачности</span>
+                        <span class="setting-desc">Полупрозрачное отображение окон и поверхностей</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Режим интерфейса -->
+            <div class="section-title">Режим интерфейса</div>
+            <div class="settings-group" style="padding: 15px 20px;">
+                <div class="layout-options">
+                    <div class="layout-box active" title="Режим эффективности"></div>
+                    <div class="layout-box classic" title="Классический режим"></div>
+                </div>
+            </div>
+
+            <!-- Секция: Внешний вид -->
+            <div class="section-title">Настройки внешнего вида</div>
+            <div class="settings-group" style="padding: 15px 20px;">
+                <div class="theme-options">
+                    <div class="theme-box light" title="Светлая"></div>
+                    <div class="theme-box dark" title="Темная"></div>
+                    <div class="theme-box system active" title="Как в системе"></div>
+                </div>
+                <span class="link-text">Сменить цветовую тему</span>
+            </div>
+
+            <!-- Секция: Чат -->
+            <div class="section-title">Чат</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Отправка сообщения</span>
+                    </div>
+                    <select class="select">
+                        <option>Enter</option>
+                        <option>Ctrl + Enter</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Открывать диалог в отдельном окне двойным щелчком</span>
+                        <span class="setting-desc">Действует только в режиме эффективности</span>
+                    </div>
+                    <div class="toggle"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Способ открытия нового окна чата</span>
+                    </div>
+                    <select class="select">
+                        <option>Автоматически объединять окна</option>
+                        <option>Открывать отдельно</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Рекомендовать эмодзи на основе введенного текста</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Быстрое открытие с помощью "/"</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">- Содержимое команды</span>
+                    </div>
+                    <select class="select">
+                        <option>Эмодзи</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Секция: Файлы (нижняя) -->
+            <div class="section-title">Файлы</div>
+            <!-- Остальная часть обрезана для сохранения пропорций, но стилистика полностью сохранена -->
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQ - Файлы</title>
+    <style>
+        /* Базовые стили темной темы QQ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #d1d1d1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        /* Верхняя шапка окна */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #2a2a2a;
+            height: 50px;
+        }
+
+        .app-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e0e0e0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Поиск в шапке */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 300px;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: #ddd;
+            outline: none;
+            width: 100%;
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+        .search-bar input::placeholder {
+            color: #777;
+        }
+
+        /* Кнопки управления окном (справа) */
+        .window-controls {
+            display: flex;
+            gap: 15px;
+            color: #888;
+        }
+
+        .window-controls span {
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .window-controls span:hover { color: #fff; }
+
+        /* Основная рабочая область */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Левое боковое меню */
+        .sidebar {
+            width: 180px;
+            background-color: #1e1e1e;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-right: 1px solid #2a2a2a;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            color: #aaa;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-bottom: 2px;
+            font-size: 12px;
+        }
+
+        .sidebar-item:hover {
+            background-color: #2a2a2a;
+            color: #fff;
+        }
+
+        .sidebar-item.active {
+            background-color: #2a2a2a;
+            color: #fff;
+        }
+
+        .sidebar-item .icon {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        /* Разделительная линия в меню */
+        .sidebar-divider {
+            height: 1px;
+            background-color: #2a2a2a;
+            margin: 8px 0;
+        }
+
+        /* Правая часть контента */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #1a1a1a;
+        }
+
+        /* Заголовок контента */
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid #2a2a2a;
+            height: 50px;
+        }
+
+        .content-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Кнопки действий в заголовке */
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .action-btn:hover { color: #fff; }
+        .action-btn .icon { font-size: 14px; }
+
+        /* Кнопка фильтра */
+        .filter-btn {
+            color: #888;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 15px 25px 0 0;
+            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 4px;
+        }
+        .filter-btn:hover { color: #fff; }
+
+        /* Пустое состояние (Центральная область) */
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            color: #888;
+        }
+
+        .empty-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #666;
+        }
+
+        .empty-text {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Верхняя панель (Шапка окна) -->
+    <div class="top-bar">
+        <div class="app-title">
+            <span>📁</span> Файлы
+        </div>
+        
+        <div class="search-bar">
+            <span style="color:#777;">🔍</span>
+            <input type="text" placeholder="Поиск имени файла, чата или отправителя">
+        </div>
+        
+        <div class="window-controls">
+            <span>📌</span>
+            <span>—</span>
+            <span>□</span>
+            <span>✕</span>
+        </div>
+    </div>
+
+    <!-- Основная область -->
+    <div class="main-container">
+        
+        <!-- Левое меню -->
+        <div class="sidebar">
+            <div class="sidebar-item active">
+                <span class="icon">⊞</span> Все файлы
+            </div>
+            <div class="sidebar-item" style="padding-left: 38px;">
+                Недавние
+            </div>
+            <div class="sidebar-item" style="padding-left: 38px;">
+                Отправители
+            </div>
+            <div class="sidebar-item" style="padding-left: 38px;">
+                Чаты
+            </div>
+            
+            <div class="sidebar-divider"></div>
+
+            <div class="sidebar-item">
+                <span class="icon">📁</span> Файлы групп
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">⚡</span> QQ Flash Transfer
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">☁</span> Облако Weiyun
+                <span style="margin-left:auto; font-size:10px; color:#666;">↗</span>
+            </div>
+            <div class="sidebar-item">
+                <span class="icon">📄</span> Документы Tencent
+                <span style="margin-left:auto; font-size:10px; color:#666;">↗</span>
+            </div>
+        </div>
+
+        <!-- Правая область контента -->
+        <div class="content-area">
+            
+            <div class="content-header">
+                <div class="content-title">Все файлы</div>
+                
+                <div class="action-buttons">
+                    <div class="action-btn">
+                        <span class="icon">💨</span> Flash Transfer
+                    </div>
+                    <div class="action-btn">
+                        <span class="icon">📱</span> Отправить на телефон
+                    </div>
+                    <div class="action-btn">
+                        <span class="icon">📥</span> Импорт из галереи
+                    </div>
+                    <div class="action-btn">
+                        <span class="icon">＋</span> Новый документ
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-btn">
+                Фильтр <span>⏷</span>
+            </div>
+
+            <!-- Центральная заглушка -->
+            <div class="empty-state">
+                <div class="empty-icon">
+                    📁
+                </div>
+                <div class="empty-text">
+                    В настоящее время файлов нет
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

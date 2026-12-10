@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQ Настройки - Уведомления</title>
+    <style>
+        /* Базовые стили темной темы QQ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #181818;
+            color: #d1d1d1;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        /* Левое меню */
+        .sidebar {
+            width: 220px;
+            background-color: #202020;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #2a2a2a;
+            padding-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #a0a0a0;
+            transition: background 0.2s;
+        }
+
+        .sidebar-item:hover { background-color: #2a2a2a; }
+        .sidebar-item.active {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            border-left: 3px solid #0099ff;
+            padding-left: 17px;
+        }
+        .sidebar-item span.icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 12px;
+            text-align: center;
+        }
+
+        /* Контентная часть */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #181818;
+        }
+
+        .header {
+            padding: 20px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+            padding-bottom: 50px;
+        }
+
+        /* Скроллбар */
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: #181818; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+        /* Группы настроек */
+        .section-title {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .settings-group {
+            background-color: #222222;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .setting-item:last-child { border-bottom: none; }
+
+        .setting-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .setting-title {
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        .setting-desc {
+            color: #777;
+            font-size: 11px;
+        }
+
+        /* Переключатели (Toggle) */
+        .toggle {
+            position: relative;
+            width: 40px;
+            height: 22px;
+            background-color: #444;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+
+        .toggle.on { background-color: #0078d4; }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            background-color: #fff;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle.on::after { transform: translateX(18px); }
+
+        /* Выпадающий список */
+        .select {
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            color: #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+            min-width: 150px;
+        }
+
+        /* Имитация иконок динамиков */
+        .speaker-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+            vertical-align: middle;
+            fill: currentColor;
+        }
+
+        /* Блок предпросмотра (Макеты) */
+        .preview-container {
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            margin: 15px 20px;
+            align-items: center;
+        }
+
+        .preview-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .preview-box {
+            width: 120px;
+            height: 70px;
+            background-color: #f0f0f0; /* Светлый фон для контраста, как на скрине */
+            border: 2px solid transparent;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-box::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 15px;
+            background-color: #ccc;
+        }
+
+        /* Имитация "головы" в макете */
+        .preview-box::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: #999;
+            border-radius: 50%;
+        }
+
+        .preview-radio {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .radio-circle {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio-circle.checked {
+            border-color: #0078d4;
+            background-color: #0078d4;
+        }
+
+        .radio-circle.checked::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background-color: #fff;
+            border-radius: 50%;
+        }
+
+        /* Ссылки на звуки */
+        .sound-source {
+            color: #0078d4;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Левое меню -->
+    <div class="sidebar">
+        <div class="sidebar-item"><span class="icon">⚙</span> Общие</div>
+        <div class="sidebar-item active"><span class="icon">🔔</span> Уведомления</div>
+        <div class="sidebar-item"><span class="icon">📁</span> Управление хранилищем</div>
+        <div class="sidebar-item"><span class="icon">📞</span> Аудио/Видео звонки</div>
+        <div class="sidebar-item"><span class="icon">⌨</span> Горячие клавиши</div>
+        <div class="sidebar-item"><span class="icon">👤</span> Разрешения</div>
+        <div class="sidebar-item"><span class="icon">🔑</span> Настройки входа</div>
+        <div class="sidebar-item"><span class="icon">🔗</span> Привязка и авторизация</div>
+        <div class="sidebar-item"><span class="icon">🎨</span> Супер-палитра</div>
+        <div class="sidebar-item"><span class="icon">ℹ</span> О QQ</div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="header">Уведомления</div>
+        
+        <div class="scroll-area">
+            
+            <!-- Секция 1: Основные уведомления (Первый скриншот) -->
+            <div class="settings-group" style="margin-top: 10px;">
+                <div class="setting-item">
+                    <span class="setting-title">Сообщения от друзей</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Сообщения из групп</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Уведомления о друзьях</span>
+                        <span class="setting-desc">Включая запросы в друзья и т.д.</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Уведомления групп</span>
+                        <span class="setting-desc">Включая запросы на вступление в группу и т.д.</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Другое (включая официальные аккаунты, сервисные аккаунты и т.д.)</span>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция 2: Настройки напоминаний и звуков -->
+            <div class="section-title">Настройки напоминаний</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <span class="setting-title">Встряска окна</span>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <div class="section-title">Звуки уведомлений</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <span class="setting-title">Звук нового сообщения</span>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title" style="display:flex; align-items:center;">
+                            <svg class="speaker-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            Сообщения от друзей
+                        </span>
+                        <span class="setting-desc">Источник звука: <a href="#" class="sound-source">msg.wav</a></span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title" style="display:flex; align-items:center;">
+                            <svg class="speaker-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            Сообщения из групп
+                        </span>
+                        <span class="setting-desc">Источник звука: <a href="#" class="sound-source">msg.wav</a></span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title" style="display:flex; align-items:center;">
+                            <svg class="speaker-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            Уведомления о друзьях
+                        </span>
+                        <span class="setting-desc">Источник звука: <a href="#" class="sound-source">system.wav</a></span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title" style="display:flex; align-items:center;">
+                            <svg class="speaker-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                            Уведомления групп
+                        </span>
+                        <span class="setting-desc">Источник звука: <a href="#" class="sound-source">system.wav</a></span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция 3: Дополнительные уведомления (Второй скриншот) -->
+            <div class="settings-group">
+                <div class="setting-item">
+                    <span class="setting-title">Мини-программы</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Почта</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Ферма</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">- Показывать подробности напоминаний о ферме</span>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция 4: Уведомления в трее -->
+            <div class="section-title">Напоминания в трее и панели сообщений</div>
+            <div class="settings-group" style="padding: 0;">
+                <div class="preview-container">
+                    <div class="preview-option">
+                        <div class="preview-box"></div>
+                        <div class="preview-radio">
+                            <div class="radio-circle"></div> Мигание аватара
+                        </div>
+                    </div>
+                    <div class="preview-option">
+                        <div class="preview-box" style="background-color: #fff;">
+                            <!-- Имитация окна сообщений -->
+                            <div style="position: absolute; top: 5px; left: 5px; right: 5px; bottom: 20px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 2px;"></div>
+                        </div>
+                        <div class="preview-radio">
+                            <div class="radio-circle checked"></div> Панель сообщений
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <span class="setting-title">Сообщения от друзей</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Сообщения из групп</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Уведомления о друзьях</span>
+                        <span class="setting-desc">Включая запросы в друзья и т.д.</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Уведомления групп</span>
+                        <span class="setting-desc">Включая запросы на вступление в группу и т.д.</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Другое (включая официальные аккаунты, сервисные аккаунты и т.д.)</span>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция 5: Всплывающие уведомления на рабочем столе (Третий скриншот) -->
+            <div class="section-title">Всплывающие уведомления на рабочем столе</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <span class="setting-title">Тип уведомлений</span>
+                    <select class="select">
+                        <option>Уведомления Windows</option>
+                        <option>Уведомления QQ</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Показывать подробности сообщения в уведомлении</span>
+                        <span class="setting-desc">После выключения конкретное содержимое сообщения не будет отображаться</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Сообщения от друзей</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Уведомления о друзьях</span>
+                        <span class="setting-desc">Включая запросы в друзья и т.д.</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Сообщения из групп</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Уведомления групп</span>
+                        <span class="setting-desc">Включая запросы на вступление в группу и т.д.</span>
+                    </div>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Сообщения каналов</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Напоминания о новой почте</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Напоминания о событиях</span>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <!-- Секция 6: Приложения на левой боковой панели -->
+            <div class="section-title">Напоминания приложений на левой боковой панели</div>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <span class="setting-title">Пространство (Qzone)</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Каналы</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Игровой центр</span>
+                    <div class="toggle on"></div>
+                </div>
+                <div class="setting-item">
+                    <span class="setting-title">Мини-программы</span>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

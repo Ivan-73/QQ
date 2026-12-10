@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QQ для русскоязычных — памятка по китайскому интерфейсу (ПК)</title>
+<style>
+/* ============ ТЕМЫ ============ */
+:root[data-theme="dark"]{
+  --bg:#0f1215;
+  --bg2:#161a1f;
+  --bg3:#1d2329;
+  --bg4:#232b33;
+  --line:#2a323b;
+  --text:#e7eef5;
+  --muted:#8fa0af;
+  --accent:#12b7f5;
+  --accent-soft:rgba(18,183,245,.14);
+  --accent-text:#5cd2ff;
+  --warn:#ffb020;
+  --warn-soft:rgba(255,176,32,.12);
+  --ok:#3ddc84;
+  --danger:#ff6b6b;
+  --shadow:0 8px 30px rgba(0,0,0,.45);
+  --mock-rail:#101418;
+  --mock-list:#1a2027;
+  --mock-chat:#141a20;
+}
+:root[data-theme="light"]{
+  --bg:#f4f6f9;
+  --bg2:#ffffff;
+  --bg3:#eef2f6;
+  --bg4:#e3e9f0;
+  --line:#d8e0e8;
+  --text:#16202a;
+  --muted:#5d6e7c;
+  --accent:#0a97d4;
+  --accent-soft:rgba(10,151,212,.10);
+  --accent-text:#0a79ab;
+  --warn:#a86a00;
+  --warn-soft:rgba(255,176,32,.18);
+  --ok:#158a4c;
+  --danger:#c62f2f;
+  --shadow:0 8px 26px rgba(24,44,64,.12);
+  --mock-rail:#e9eef4;
+  --mock-list:#ffffff;
+  --mock-chat:#f7f9fc;
+}
+
+/* ============ БАЗА ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease;
+}
+.zh{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:1.06em;letter-spacing:.02em}
+.py{display:block;font-size:11.5px;color:var(--muted);font-style:italic;letter-spacing:.02em;margin-top:1px}
+a{color:var(--accent-text);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:var(--bg4);padding:1px 6px;border-radius:5px;font-size:.9em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ============ ПРОГРЕСС + ШАПКА ============ */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#12b7f5,#6ce0ff);z-index:100;transition:width .1s linear}
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:60px;z-index:60;
+  display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:color-mix(in srgb,var(--bg2) 92%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;white-space:nowrap}
+.brand .logo{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(140deg,#12b7f5,#7b5cff);
+  display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;
+  box-shadow:0 4px 14px rgba(18,183,245,.35);
+}
+.brand small{display:block;font-weight:400;font-size:11px;color:var(--muted);line-height:1.1}
+.searchbox{position:relative;flex:1 1 auto;max-width:520px;margin-left:8px}
+.searchbox input{
+  width:100%;height:38px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg3);color:var(--text);padding:0 36px 0 36px;font-size:14px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.searchbox .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.searchbox .clr{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;
+  width:26px;height:26px;border-radius:7px;display:none;place-items:center;
+}
+.searchbox .clr:hover{background:var(--bg4);color:var(--text)}
+.icon-btn{font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols2",sans-serif;
+  height:38px;min-width:38px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg3);color:var(--text);cursor:pointer;font-size:15px;display:grid;place-items:center;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.icon-btn:hover{background:var(--bg4);border-color:var(--accent)}
+#themeBtn{margin-left:auto;font-size:17px;line-height:1}
+#menuBtn{display:none}
+
+/* ============ РАСКЛАДКА ============ */
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  position:fixed;top:60px;left:0;bottom:0;width:274px;z-index:55;
+  overflow-y:auto;overscroll-behavior:contain;
+  background:var(--bg2);border-right:1px solid var(--line);
+  padding:16px 12px 60px;
+}
+.sidebar::-webkit-scrollbar{width:8px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:8px}
+.nav-group{margin-bottom:6px}
+.nav-group-title{
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);
+  padding:12px 12px 6px;font-weight:700;
+}
+.nav a{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 11px;margin:1px 0;border-radius:9px;
+  color:var(--text);font-size:13.5px;text-decoration:none;
+  border-left:3px solid transparent;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.nav a:hover{background:var(--bg3);text-decoration:none}
+.nav a .num{
+  font-size:10.5px;color:var(--muted);min-width:18px;text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.nav a.active{background:var(--accent-soft);color:var(--accent-text);border-left-color:var(--accent);font-weight:600}
+.nav a.active .num{color:var(--accent-text)}
+
+main{
+  margin-left:274px;flex:1 1 auto;min-width:0;
+  padding:84px 26px 40px;
+}
+.wrap{max-width:1080px;margin:0 auto}
+
+/* ============ КАРТОЧКИ / ТЕКСТ ============ */
+section.card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:16px;
+  padding:24px 26px;margin-bottom:22px;box-shadow:var(--shadow);
+  scroll-margin-top:78px;
+}
+section.card:target{border-color:var(--accent)}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:21px;margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;letter-spacing:-.01em}
+h2 .chip-num{
+  font-size:11px;font-weight:700;letter-spacing:.06em;
+  background:var(--accent-soft);color:var(--accent-text);
+  padding:3px 9px;border-radius:20px;border:1px solid var(--accent-soft);
+}
+h3{font-size:15px;margin:26px 0 10px;color:var(--text);display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--accent);display:inline-block}
+.lead{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:4px 0}
+.small{font-size:12.5px;color:var(--muted)}
+
+.note,.warn,.tip{
+  border-radius:12px;padding:13px 16px;margin:16px 0;font-size:14px;
+  border:1px solid var(--line);background:var(--bg3);
+}
+.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.warn b{color:var(--warn)}
+.tip{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
+.tip b{color:var(--accent-text)}
+.note b{color:var(--text)}
+
+/* ============ ТАБЛИЦЫ ============ */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+thead th{
+  text-align:left;padding:11px 13px;background:var(--bg3);color:var(--muted);
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{padding:11px 13px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:first-child td{border-top:0}
+tbody tr:hover td{background:var(--bg3)}
+td:nth-child(1){font-weight:600;width:20%}
+td:nth-child(2){width:19%}
+td:nth-child(3){width:38%}
+td:nth-child(4){width:23%;color:var(--muted)}
+td:nth-child(4) b{color:var(--accent-text);font-weight:600}
+.key{color:var(--muted);font-size:13px}
+
+/* ============ ЛЕГЕНДА ============ */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0 6px}
+.legend .item{
+  background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  display:flex;gap:11px;align-items:flex-start;font-size:13.5px;
+}
+.legend .item .em{font-size:19px;line-height:1.2;
+  font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif}
+.legend .item b{display:block;font-size:13.5px;margin-bottom:2px}
+
+/* ============ CSS-МАКЕТЫ ИНТЕРФЕЙСА ============ */
+.mock{
+  display:flex;height:210px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);margin:14px 0 6px;font-size:11px;
+  background:var(--mock-chat);user-select:none;
+}
+.mock-rail{
+  width:56px;flex:0 0 56px;background:var(--mock-rail);display:flex;flex-direction:column;
+  align-items:center;padding:8px 0;gap:6px;border-right:1px solid var(--line);
+}
+.mock-rail .av{width:26px;height:26px;border-radius:50%;background:linear-gradient(140deg,#12b7f5,#7b5cff);margin-bottom:4px}
+.mock-rail .ri{
+  width:30px;height:25px;border-radius:7px;display:grid;place-items:center;
+  color:var(--muted);font-size:11px;background:transparent;position:relative;
+}
+.mock-rail .ri.on{background:var(--accent-soft);color:var(--accent-text)}
+.mock-rail .ri .dot{position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:#ff5f5f}
+.mock-rail .spacer{flex:1}
+.mock-list{width:150px;flex:0 0 150px;background:var(--mock-list);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.mock-list .lb{padding:7px 9px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px}
+.mock-list .row{
+  padding:6px 9px;display:flex;align-items:center;gap:7px;color:var(--text);opacity:.86;
+}
+.mock-list .row .d{width:16px;height:16px;border-radius:50%;background:var(--bg4);flex:0 0 16px}
+.mock-list .row.sel{background:var(--accent-soft);color:var(--accent-text)}
+.mock-list .cat{padding:6px 9px;color:var(--muted);font-size:10px;letter-spacing:.05em}
+.mock-chat{flex:1;padding:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;background:var(--mock-chat)}
+.mock-chat .ln{height:7px;border-radius:4px;background:var(--bg4)}
+.mock-chat .ln.w70{width:70%}.mock-chat .ln.w45{width:45%}.mock-chat .ln.w85{width:85%}
+.mock-caption{font-size:12px;color:var(--muted);margin:0 0 18px;font-style:italic}
+
+/* макет окна настроек */
+.mock-win{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0 6px;background:var(--bg3)}
+.mock-win .tb{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg4);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.mock-win .tb .dot{width:9px;height:9px;border-radius:50%}
+.mock-win .body{display:flex;min-height:140px}
+.mock-win .side{width:120px;flex:0 0 120px;border-right:1px solid var(--line);padding:8px 6px;display:flex;flex-direction:column;gap:2px}
+.mock-win .side div{padding:5px 8px;border-radius:6px;font-size:11px;color:var(--muted)}
+.mock-win .side div.on{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+.mock-win .pane{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--muted)}
+.mock-win .line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{height:16px;width:30px;border-radius:20px;background:var(--accent);position:relative;flex:0 0 auto}
+.pill::after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.pill.off{background:var(--bg4)}
+.pill.off::after{right:auto;left:2px;background:var(--muted)}
+
+/* ============ FAQ ============ */
+details{
+  border:1px solid var(--line);border-radius:12px;background:var(--bg3);
+  margin:9px 0;overflow:hidden;
+}
+details summary{
+  cursor:pointer;padding:13px 16px;font-weight:600;font-size:14px;list-style:none;
+  display:flex;align-items:center;gap:9px;
+}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";color:var(--accent);font-size:12px;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .ans{padding:13px 16px 15px;font-size:13.8px;color:var(--muted)}
+details .ans b{color:var(--text)}
+
+/* ============ КНОПКА НАВЕРХ ============ */
+#toTop{
+  position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer;
+  font-size:17px;display:grid;place-items:center;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:.22s;z-index:70;
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#toTop:hover{border-color:var(--accent);color:var(--accent-text)}
+
+/* ============ ПОДВАЛ ============ */
+.site-footer{
+  max-width:1080px;margin:0 auto 30px;padding:22px 26px;font-size:13px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:14px;background:var(--bg2);
+}
+.site-footer b{color:var(--text)}
+.site-footer .links{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap}
+
+/* «нет результатов» */
+#noRes{display:none;padding:26px;text-align:center;color:var(--muted);font-size:14px}
+#noRes.show{display:block}
+mark{background:rgba(255,200,0,.35);color:inherit;border-radius:3px;padding:0 1px}
+.hidden{display:none !important}
+
+/* ============ АДАПТИВ ============ */
+@media (max-width:900px){
+  #menuBtn{display:grid}
+  .sidebar{transform:translateX(-100%);transition:transform .26s ease;width:288px;top:60px}
+  .sidebar.open{transform:translateX(0);box-shadow:0 0 40px rgba(0,0,0,.5)}
+  main{margin-left:0;padding:76px 14px 30px}
+  section.card{padding:18px 16px;border-radius:14px}
+  h1{font-size:22px}
+  h2{font-size:18px}
+  .searchbox{max-width:none}
+  .brand small{display:none}
+  #overlay{position:fixed;inset:60px 0 0 0;background:rgba(0,0,0,.5);z-index:50;display:none}
+  #overlay.show{display:block}
+  .mock{height:180px}
+  .mock-list{width:120px;flex:0 0 120px}
+}
+@media (max-width:560px){
+  .brand span.t{display:none}
+  .searchbox input{font-size:13px}
+  td:nth-child(4){min-width:150px}
+}
+@media print{
+  .sidebar,.topbar,#toTop,#progress{display:none}
+  main{margin:0;padding:0}
+  section.card{box-shadow:none;break-inside:avoid}
+}
+</style>
+
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Меню разделов">☰</button>
+  <div class="brand">
+    <div class="logo">Q</div>
+    <span class="t">QQ · памятка<span><small>китайский интерфейс → по-русски</small></span></span>
+  </div>
+
+  <div class="searchbox">
+    <span class="ico">🔍</span>
+    <input id="search" type="search" placeholder="Поиск по памятке: «уведомления», «缓存», «тёмная тема»…" autocomplete="off">
+    <button class="clr" id="searchClear" aria-label="Очистить">✕</button>
+  </div>
+
+  <button class="icon-btn" id="themeBtn" title="Переключить тему" aria-label="Переключить тему">☾</button>
+</header>
+
+<div class="layout">
+
+  <!-- ============ БОКОВОЕ МЕНЮ ============ -->
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav" id="nav">
+      <div class="nav-group">
+        <div class="nav-group-title">Основы</div>
+        <a href="#intro"><span class="num">01</span>Введение</a>
+        <a href="#mainpanel"><span class="num">02</span>Главная панель</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">设置 · Настройки</div>
+        <a href="#opt-general"><span class="num">03</span>Общие</a>
+        <a href="#opt-notify"><span class="num">04</span>Уведомления</a>
+        <a href="#opt-storage"><span class="num">05</span>Хранилище</a>
+        <a href="#opt-av"><span class="num">06</span>Аудио / видео</a>
+        <a href="#opt-keys"><span class="num">07</span>Горячие клавиши</a>
+        <a href="#opt-perm"><span class="num">08</span>Разрешения</a>
+        <a href="#opt-login"><span class="num">09</span>Вход</a>
+        <a href="#opt-bind"><span class="num">10</span>Привязка</a>
+        <a href="#opt-palette"><span class="num">11</span>Супер-палитра</a>
+        <a href="#opt-about"><span class="num">12</span>О QQ</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-title">Окна и справка</div>
+        <a href="#files"><span class="num">13</span>Окно «Файлы»</a>
+        <a href="#faq"><span class="num">14</span>FAQ</a>
+        <a href="#footer"><span class="num">15</span>Подвал</a>
+      </div>
+    </nav>
+  </aside>
+  <div id="overlay"></div>
+
+  <!-- ============ КОНТЕНТ ============ -->
+  <main>
+    <div class="wrap">
+
+      <div id="noRes">
+        <p style="font-size:26px;margin:0 0 6px">🔍</p>
+        <p><b>Ничего не найдено.</b></p>
+        <p class="small">Попробуйте другое слово — например «缓存», «трей», «уведомления» или «Enter».
+        Поиск идёт по русскому тексту, иероглифам и пиньиню.</p>
+      </div>
+
+      <!-- ================= 1. ВВЕДЕНИЕ ================= -->
+      <section class="card" id="intro">
+        <h2><span class="chip-num">01</span>Введение</h2>
+
+        <h3>Что такое QQ</h3>
+        <p><b>QQ (кит. <span class="zh">QQ</span>, произносится «кью-кью»)</b> — самый старый и один из самых массовых мессенджеров Китая, продукт компании <b>Tencent</b> (той же, что делает WeChat). Запущен в 1999 году; для китайского пользователя это одновременно мессенджер, почта, облако, соцсеть, магазин мини-приложений и игровая платформа.</p>
+        <p>Ключевое отличие от WeChat: QQ исторически «молодёжный» и «компьютерный» — у него самая развитая <b>ПК-версия</b> с десятками настроек, отдельными окнами, плавающими панелями и переносимыми файлами.</p>
+
+        <h3>Зачем эта памятка</h3>
+        <p>ПК-клиент QQ выходит <b>только на китайском языке</b> — переключения на русский или английский в интерфейсе нет. Русскоязычный пользователь видит десятки иероглифов и не понимает, какая галочка отвечает за уведомления, а какая — за автозагрузку.</p>
+        <p>Эта памятка даёт для каждого элемента четыре вещи: <b>что это по-русски</b>, <b>как это выглядит иероглифами</b>, <b>где именно лежит</b> и <b>что делает / что выбрать</b>.</p>
+
+        <h3>Как пользоваться памяткой</h3>
+        <p>Слева — оглавление по разделам, сверху — поиск по всей памятке (ищет и по-русски, и по иероглифам, и по пиньиню). В таблицах используются обозначения:</p>
+
+        <div class="legend">
+          <div class="item"><span class="em">🔘</span><div><b>Переключатель</b>Это «галочка»/тумблер: включено — функция работает, выключено — не работает. В таблице всегда указано, что именно даёт «вкл».</div></div>
+          <div class="item"><span class="em">📋</span><div><b>Выпадающий список</b>Клик по строке открывает набор вариантов. В таблице перечислены все варианты с переводом.</div></div>
+          <div class="item"><span class="em">🎚</span><div><b>Ползунок</b>Тянется мышью. Влево — меньше/тише/мельче, вправо — больше/громче/крупнее. Диапазон указан в описании.</div></div>
+          <div class="item"><span class="em">🔘</span><div><b>Кнопка / пункт меню</b>Одиночное действие: нажали — что-то произошло (окно, действие, переход).</div></div>
+        </div>
+
+        <div class="warn">
+          <b>⚠ Важное предупреждение.</b> Интерфейс QQ сильно зависит от версии и от того, каким клиентом вы пользуетесь:
+          <ul style="margin-bottom:0">
+            <li><b>QQ NT</b> (новый клиент на Electron, с 2022 г.) — плоское окно, левая панель с иконками, тёмная тема по умолчанию.</li>
+            <li><b>QQ 9.x «классика»</b> — те же разделы, но другие подписи и расположение.</li>
+            <li>Часть пунктов появляется только после входа, только для аккаунтов из материкового Китая либо только для VIP.</li>
+          </ul>
+          Названия иероглифов в этой памятке — <b>наиболее частые</b>. Если у вас другая версия, ищите раздел по иконке и по ключевому иероглифу, а не по точному порядку строк.
+        </div>
+
+        <div class="tip"><b>Совет по навигации в китайском интерфейсе:</b> почти все настройки собраны в одном окне <span class="zh">设置</span> (<i>shèzhì</i> — «настройки»), слева в нём — вертикальный список категорий. Запомнив 3–4 иероглифа (设置, 通知, 文件, 关于), вы уже сможете ориентироваться в 80 % случаев.</div>
+      </section>
+
+      <!-- ================= 2. ГЛАВНАЯ ПАНЕЛЬ ================= -->
+      <section class="card" id="mainpanel">
+        <h2><span class="chip-num">02</span>Главная панель (окно контактов)</h2>
+        <p class="lead">Главное окно QQ: слева узкая полоса иконок (навигация), правее — список чатов и контактов. Именно здесь проходит 90 % времени.</p>
+
+        <div class="mock" aria-hidden="true">
+          <div class="mock-rail">
+            <div class="av"></div>
+            <div class="ri on">💬<span class="dot"></span></div>
+            <div class="ri">👥</div>
+            <div class="ri">⭐</div>
+            <div class="ri">📡</div>
+            <div class="ri">🎬</div>
+            <div class="ri">🧩</div>
+            <div class="ri">📄</div>
+            <div class="ri">🎮</div>
+            <div class="spacer"></div>
+            <div class="ri">⚙</div>
+          </div>
+          <div class="mock-list">
+            <div class="lb">搜索 / 昵称</div>
+            <div class="row"><span class="d"></span>新朋友</div>
+            <div class="row"><span class="d"></span>新群组</div>
+            <div class="cat">好友 · 群聊</div>
+            <div class="row sel"><span class="d"></span>我的好友</div>
+            <div class="row"><span class="d"></span>特别关心</div>
+            <div class="row"><span class="d"></span>我的设备</div>
+            <div class="row"><span class="d"></span>机器人</div>
+          </div>
+          <div class="mock-chat">
+            <div class="ln w45"></div>
+            <div class="ln w85"></div>
+            <div class="ln w70"></div>
+            <div class="ln w45"></div>
+            <div class="ln w85"></div>
+            <div style="margin-top:auto" class="ln w70"></div>
+          </div>
+        </div>
+        <p class="mock-caption">Схема: слева — панель иконок, в центре — список контактов, справа — область чата.</p>
+
+        <h3>2.1 Левая узкая панель с иконками (навигация)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Чат / Сообщения</td><td><span class="zh">消息</span><span class="py">xiāoxi</span></td><td>Главный экран: список всех диалогов, групп и системных чатов. Красная точка — есть непрочитанное.</td><td><b>Рабочая вкладка по умолчанию</b></td></tr>
+              <tr><td>Контакты</td><td><span class="zh">联系人</span><span class="py">liánxìrén</span></td><td>Дерево друзей и групп: Новые друзья, Мои друзья, группы, устройства, боты.</td><td>Держите под рукой для сортировки</td></tr>
+              <tr><td>Избранное</td><td><span class="zh">收藏</span><span class="py">shōucáng</span></td><td>Личное хранилище: сохранённые сообщения, картинки, файлы, ссылки (аналог «Избранного» в Telegram).</td><td>Удобно для быстрых заметок</td></tr>
+              <tr><td>Каналы</td><td><span class="zh">频道</span><span class="py">píndào</span></td><td>QQ Channels — публичные ленты/сообщества (аналог каналов).</td><td>Можно скрыть, если не нужно</td></tr>
+              <tr><td>Видео</td><td><span class="zh">视频</span><span class="py">shìpín</span></td><td>Видеокомнаты, короткие видео, «видеочат» с друзьями.</td><td>Не для звонков — звонки в чате</td></tr>
+              <tr><td>Мини-программы</td><td><span class="zh">小程序</span><span class="py">xiǎochéngxù</span></td><td>Магазин лёгких приложений внутри QQ (доставка, игры, сервисы, гороскопы).</td><td>Не авторизуйте незнакомые</td></tr>
+              <tr><td>Документы</td><td><span class="zh">文档</span><span class="py">wéndàng</span></td><td>Быстрый вход в Tencent Docs (аналог «Документов Google» внутри QQ).</td><td>Для совместной работы</td></tr>
+              <tr><td>Игры</td><td><span class="zh">游戏</span><span class="py">yóuxì</span></td><td>Игровой центр QQ: запуск игр, загрузки, промо.</td><td>Обычно можно игнорировать</td></tr>
+              <tr><td>VIP / членство</td><td><span class="zh">会员</span> / <span class="zh">QQ会员</span><span class="py">huìyuán</span></td><td>Платная подписка: скины, большие файлы, увеличенное облако, «красные имена».</td><td>Для базовой работы не нужно</td></tr>
+              <tr><td>Настройки (внизу панели)</td><td><span class="zh">设置</span><span class="py">shèzhì</span></td><td>Открывает главное окно настроек (разделы 3–12 этой памятки).</td><td><b>Запомните этот иероглиф</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 Шапка профиля</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Аватар</td><td><span class="zh">头像</span><span class="py">tóuxiàng</span></td><td>Ваша аватарка. Клик — карточка профиля, смена фото, рамки, статус.</td><td>Поставьте узнаваемое фото</td></tr>
+              <tr><td>Никнейм</td><td><span class="zh">昵称</span><span class="py">nìchēng</span></td><td>Отображаемое имя. Меняется в карточке профиля, не в настройках.</td><td>Латиница — удобнее для поиска вас</td></tr>
+              <tr><td>Редактировать подпись</td><td><span class="zh">编辑个性签名</span><span class="py">biānjí gèxìng qiānmíng</span></td><td>Короткий статус под ником («работаю», «не беспокоить»). Виден друзьям.</td><td>Пишите по-английски — прочтут все</td></tr>
+              <tr><td>Статус присутствия</td><td><span class="zh">在线</span> / <span class="zh">离开</span> / <span class="zh">忙碌</span> / <span class="zh">隐身</span><span class="py">zàixiàn / líkāi / mánglù / yǐnshēn</span></td><td>📋 Список: «онлайн», «отошёл», «занят», «невидимка». Влияет на то, видят ли вас друзья.</td><td>«隐身» = вас не видно, писать можно</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.3 Поиск и кнопка «+»</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Строка поиска</td><td><span class="zh">搜索</span><span class="py">sōusuǒ</span></td><td>Ищет одновременно по контактам, группам, истории сообщений и файлам. Enter — переход к результатам по категориям.</td><td>Ищите по QQ-номеру (数字) — быстрее всего</td></tr>
+              <tr><td>Кнопка «+» (Добавить)</td><td><span class="zh">+</span> → <span class="zh">加好友/加群</span><span class="py">jiā hǎoyǒu / jiā qún</span></td><td>🔘 Меню добавления: найти по номеру, создать группу, отсканировать QR, пригласить.</td><td>Добавляйте по 10-значному QQ-номеру</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.4 Список контактов</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Менеджер друзей</td><td><span class="zh">好友管理器</span><span class="py">hǎoyǒu guǎnlǐqì</span></td><td>Отдельное окно: массовая сортировка друзей по группам, удаление, переименование, экспорт.</td><td>Раз в месяц — чистка списка</td></tr>
+              <tr><td>Новые друзья</td><td><span class="zh">新朋友</span><span class="py">xīn péngyǒu</span></td><td>Входящие заявки в друзья + принятые недавно. Счётчик справа.</td><td>Проверяйте: скам-заявки часты</td></tr>
+              <tr><td>Новые группы</td><td><span class="zh">新群组</span><span class="py">xīn qúnzǔ</span></td><td>Приглашения и заявки в группы.</td><td>Не вступайте в неизвестные</td></tr>
+              <tr><td>Вкладки «Друзья / Группы»</td><td><span class="zh">好友</span> / <span class="zh">群聊</span><span class="py">hǎoyǒu / qúnliáo</span></td><td>Переключение между личными контактами и списком групповых чатов.</td><td>—</td></tr>
+              <tr><td>Мои устройства</td><td><span class="zh">我的设备</span><span class="py">wǒ de shèbèi</span></td><td>Ваши телефон / планшет / второй ПК. Можно писать «себе» — это синхронизация заметок и файлов.</td><td><b>Лучший способ перекинуть файл себе</b></td></tr>
+              <tr><td>Боты</td><td><span class="zh">机器人</span><span class="py">jīqìrén</span></td><td>Служебные аккаунты и боты: погода, перевод, напоминания, магазины.</td><td>Можно отключить уведомления</td></tr>
+              <tr><td>Особое внимание</td><td><span class="zh">特别关心</span><span class="py">tèbié guānxīn</span></td><td>Отдельная папка «избранных» контактов — их сообщения приходят с особым звуком и в приоритете.</td><td>Добавьте 3–5 ключевых людей</td></tr>
+              <tr><td>Мои друзья</td><td><span class="zh">我的好友</span><span class="py">wǒ de hǎoyǒu</span></td><td>Полный список друзей, сгруппированный по категориям (по умолчанию «Мои друзья», «Коллеги», «Семья» и т. п.).</td><td>Разложите по категориям сразу</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.5 Нижнее выпадающее меню (главное меню приложения)</h3>
+        <p>Открывается кликом по иконке «☰» / «⋯» в левом нижнем углу главной панели.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Избранное</td><td><span class="zh">收藏</span><span class="py">shōucáng</span></td><td>Открывает хранилище сохранённых сообщений/файлов.</td><td>—</td></tr>
+              <tr><td>Файлы</td><td><span class="zh">文件</span><span class="py">wénjiàn</span></td><td>Открывает окно «Файлы» (раздел 13): все присланные и отправленные файлы.</td><td><b>Главное место поиска файлов</b></td></tr>
+              <tr><td>Палитра</td><td><span class="zh">调色盘</span><span class="py">tiáosèpán</span></td><td>Быстрая смена цветовой схемы/темы окна (связано с «Супер-палитрой», раздел 11).</td><td>Тёмная тема — глазам легче</td></tr>
+              <tr><td>Управление историей чатов</td><td><span class="zh">聊天记录管理</span><span class="py">liáotiān jìlù guǎnlǐ</span></td><td>Просмотр, поиск, экспорт, резервная копия и удаление истории переписки.</td><td>Делайте бэкап перед переустановкой</td></tr>
+              <tr><td>Проверить обновления</td><td><span class="zh">检查更新</span><span class="py">jiǎnchá gēngxīn</span></td><td>Проверяет новую версию клиента и запускает загрузку.</td><td>Раз в месяц достаточно</td></tr>
+              <tr><td>Помощь</td><td><span class="zh">帮助</span><span class="py">bāngzhù</span></td><td>Справка Tencent, обратная связь, горячая линия (на китайском).</td><td>Для восстановления аккаунта</td></tr>
+              <tr><td>Блокировка</td><td><span class="zh">锁定</span><span class="py">suǒdìng</span></td><td>Блокирует окно QQ паролем, не выходя из аккаунта — как «Lock screen».</td><td><b>Включайте, уходя от ПК</b></td></tr>
+              <tr><td>Настройки</td><td><span class="zh">设置</span><span class="py">shèzhì</span></td><td>Открывает окно настроек со всеми категориями.</td><td>—</td></tr>
+              <tr><td>Выйти из аккаунта</td><td><span class="zh">退出登录</span><span class="py">tuìchū dēnglù</span></td><td>Полный выход. Повторный вход — пароль или QR (см. раздел 9).</td><td>Не путайте с «锁定»</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 3. ОБЩИЕ НАСТРОЙКИ ================= -->
+      <section class="card" id="opt-general">
+        <h2><span class="chip-num">03</span>Настройки — Общие <span class="zh" style="font-size:14px;color:var(--muted)">设置</span></h2>
+        <p class="lead">Путь: <b>☰ (нижнее меню) → <span class="zh">设置</span> → <span class="zh">基本设置</span></b> (jīběn shèzhì — «основные настройки»). Самая важная вкладка: здесь язык нельзя сменить, но можно сменить тему, шрифт и поведение окна.</p>
+
+        <div class="mock-win" aria-hidden="true">
+          <div class="tb"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span style="margin-left:8px">设置 · 基本设置</span></div>
+          <div class="body">
+            <div class="side">
+              <div class="on">基本设置</div>
+              <div>通知</div>
+              <div>存储管理</div>
+              <div>音视频通话</div>
+              <div>快捷键</div>
+              <div>权限</div>
+            </div>
+            <div class="pane">
+              <div class="line"><span>外观 · 深色</span><span class="pill"></span></div>
+              <div class="line"><span>字体大小</span><span style="flex:1;height:4px;background:var(--line);border-radius:4px;margin-left:12px;position:relative"><span style="position:absolute;left:55%;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--accent)"></span></span></div>
+              <div class="line"><span>按 Enter 发送消息</span><span class="pill"></span></div>
+              <div class="line"><span>主面板自动隐藏</span><span class="pill off"></span></div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-caption">Схема окна: слева — категории настроек, справа — содержимое выбранной категории.</p>
+
+        <h3>3.1 文件 — Файлы</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Flash Transfer при перетаскивании</td><td><span class="zh">拖拽发送文件时使用闪传</span><span class="py">tuōzhuāi fāsòng wénjiàn shí shǐyòng shǎnchuán</span></td><td>🔘 Вкл: перетащенный в чат файл уходит через P2P-ускоритель «闪传» (быстро, но идёт через серверы Tencent). Выкл: обычная отправка.</td><td><b>Вкл</b>, но не для конфиденциальных файлов</td></tr>
+              <tr><td>Встроенный просмотрщик документов</td><td><span class="zh">使用内置文档预览器</span><span class="py">shǐyòng nèizhì wéndàng yùlǎnqì</span></td><td>🔘 Вкл: PDF/Word/Excel открываются внутри QQ, без внешней программы.</td><td><b>Вкл</b> — быстрее всего</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.2 截图与录屏 — Скриншоты и запись экрана</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Автосохранение скриншотов</td><td><span class="zh">截图/录屏自动保存</span><span class="py">jiétú / lùpíng zìdòng bǎocún</span></td><td>🔘 Вкл: каждый снимок экрана сразу пишется в папку, без диалога «Сохранить как».</td><td><b>Вкл</b> + задайте понятный путь</td></tr>
+              <tr><td>Путь сохранения</td><td><span class="zh">保存路径</span><span class="py">bǎocún lùjìng</span> → <span class="zh">更改</span> (gēnggǎi — «изменить»)</td><td>🔘 Кнопка выбора папки для скриншотов/записей.</td><td>Отдельная папка, не «Рабочий стол»</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.3 主面板 — Главная панель</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Автоскрытие главной панели</td><td><span class="zh">主面板自动隐藏</span><span class="py">zhǔ miànbǎn zìdòng yǐncáng</span></td><td>🔘 Вкл: при уходе курсора окно QQ «съезжает» к краю экрана и возвращается при наведении. Выкл: окно стоит на месте.</td><td><b>Выкл</b> — иначе окно «убегает»</td></tr>
+              <tr><td>Иконка в панели задач</td><td><span class="zh">在任务栏显示图标</span><span class="py">zài rènwùlán xiǎnshì túbiāo</span></td><td>🔘 Вкл: QQ виден на панели задач Windows. Выкл: только в системном трее.</td><td><b>Вкл</b> — проще найти окно</td></tr>
+              <tr><td>Поведение при закрытии</td><td><span class="zh">关闭主面板时</span><span class="py">guānbì zhǔ miànbǎn shí</span></td><td>📋 Варианты: <b>最小化到托盘</b> — свернуть в трей (QQ продолжает работать); <b>退出QQ</b> — полный выход; <b>无操作</b> — ничего не делать.</td><td><b>最小化到托盘</b> — иначе перестанете получать сообщения</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.4 浏览 — Просмотр</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Открывать веб-страницы в браузере</td><td><span class="zh">使用浏览器打开网页</span><span class="py">shǐyòng liúlǎnqì dǎkāi wǎngyè</span></td><td>🔘 Вкл: ссылки из чата открываются в вашем браузере (Chrome/Edge), а не во встроенном окне QQ.</td><td><b>Вкл</b> — безопаснее и удобнее</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.5 顶部工具 — Верхние инструменты</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Погода</td><td><span class="zh">天气</span><span class="py">tiānqì</span></td><td>🔘 Показывает погоду в шапке окна. По умолчанию — китайские города.</td><td><b>Выкл</b>, если не в Китае</td></tr>
+              <tr><td>Мини-окно</td><td><span class="zh">迷你窗口</span><span class="py">mínǐ chuāngkǒu</span></td><td>🔘 Вкл: появляется кнопка компактного режима — маленькая плавающая панель чатов поверх всех окон.</td><td><b>Вкл</b> — удобно при работе</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.6 个性化 — Персонализация</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Пузырьки чата</td><td><span class="zh">聊天气泡</span><span class="py">liáotiān qìpào</span></td><td>📋 Выбор стиля «облачка» сообщений: стандартный, скруглённый, тематические наборы.</td><td>Стандартный — меньше багов</td></tr>
+              <tr><td>Значок / иконка окна</td><td><span class="zh">图标</span><span class="py">túbiāo</span></td><td>📋 Смена иконки QQ на панели задач и в трее (в т. ч. «незаметная» иконка).</td><td>Стандартная</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.7 软件更新 — Обновление ПО</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Проверить обновления</td><td><span class="zh">检查更新</span><span class="py">jiǎnchá gēngxīn</span></td><td>🔘 Кнопка ручной проверки версии.</td><td>Раз в месяц</td></tr>
+              <tr><td>Автообновление</td><td><span class="zh">自动更新</span><span class="py">zìdòng gēngxīn</span></td><td>🔘 Вкл: клиент сам скачивает и ставит новые версии.</td><td><b>Вкл</b> (патчи безопасности)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.8 字体大小 — Размер шрифта</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Размер шрифта</td><td><span class="zh">字体大小</span><span class="py">zìtǐ dàxiǎo</span></td><td>🎚 Ползунок от <b>最小</b> (zuìxiǎo — «минимум») до <b>最大</b> (zuìdà — «максимум»), обычно 5–6 позиций. Влево — мельче, вправо — крупнее; меняет текст в чатах и списках.</td><td>2-я позиция от минимума (~12–13 px)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.9 系统设置 — Системные настройки</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Отправка файлов через контекстное меню</td><td><span class="zh">通过右键菜单发送文件</span><span class="py">tōngguò yòujiàn càidān fāsòng wénjiàn</span></td><td>🔘 Вкл: в проводнике Windows по правой кнопке на файле появляется «Отправить в QQ».</td><td><b>Вкл</b> — очень экономит время</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.10 其他 — Другое</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Эффект прозрачности</td><td><span class="zh">透明效果</span><span class="py">tòumíng xiàoguǒ</span></td><td>🔘 Вкл: окна QQ полупрозрачные/с размытием (Acrylic). Выкл: сплошной фон.</td><td><b>Выкл</b> на слабых ПК</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.11 界面模式 — Режим интерфейса</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Режим интерфейса</td><td><span class="zh">界面模式</span><span class="py">jièmiàn móshì</span></td><td>📋 <b>效率模式</b> (<span class="zh">效率模式</span>) — компактное, плотное расположение, минимум декора, больше строк в списке. <b>Классический</b> (<span class="zh">经典模式</span>) — старый вид QQ 9.x с широкими отступами и крупными аватарами.</td><td><b>效率模式</b> — больше информации на экране</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.12 外观 — Внешний вид</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Тема оформления</td><td><span class="zh">外观</span><span class="py">wàiguān</span></td><td>📋 <b>跟随系统</b> (<span class="zh">跟随系统</span>) — как в Windows; <b>浅色</b> (qiǎnsè) — светлая; <b>深色</b> (shēnsè) — тёмная.</td><td><b>深色</b> — как в этой памятке</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3.13 聊天 — Чат</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Отправка по Enter</td><td><span class="zh">按Enter发送消息</span><span class="py">àn Enter fāsòng xiāoxi</span></td><td>🔘 Вкл: Enter отправляет, Shift+Enter — перенос строки. Выкл: Enter — перенос, отправка по Ctrl+Enter.</td><td><b>Вкл</b>, если привыкли к Telegram</td></tr>
+              <tr><td>Открывать диалог в отдельном окне</td><td><span class="zh">在独立窗口中打开会话</span><span class="py">zài dúlì chuāngkǒu zhōng dǎkāi huìhuà</span></td><td>🔘 Вкл: двойной клик по чату открывает новое окно, а не вкладку внутри QQ.</td><td>Выкл — всё в одном окне</td></tr>
+              <tr><td>Рекомендация эмодзи</td><td><span class="zh">表情推荐</span><span class="py">biǎoqíng tuījiàn</span></td><td>🔘 Вкл: QQ предлагает стикеры/эмодзи по смыслу набранного текста.</td><td>Выкл, если раздражает</td></tr>
+              <tr><td>Быстрое открытие по «/»</td><td><span class="zh">输入「/」快速打开</span><span class="py">shūrù "/" kuàisù dǎkāi</span></td><td>🔘 Вкл: «/» в поле ввода открывает список команд и быстрых функций (поиск, скриншот, файл).</td><td><b>Вкл</b> — удобная «шпаргалка»</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 4. УВЕДОМЛЕНИЯ ================= -->
+      <section class="card" id="opt-notify">
+        <h2><span class="chip-num">04</span>Настройки — Уведомления <span class="zh" style="font-size:14px;color:var(--muted)">通知</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">通知</span></b> (tōngzhī). Здесь настраивается всё, что связано со звуками и всплывающими окнами. <b>Если «не приходят уведомления» — начинайте отсюда.</b></p>
+
+        <h3>4.1 基本 — Основные</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Сообщения от друзей</td><td><span class="zh">好友消息</span><span class="py">hǎoyǒu xiāoxi</span></td><td>🔘 Вкл: показывать уведомление о личных сообщениях. Выкл: сообщение придёт, но без всплывания и звука.</td><td><b>Вкл</b></td></tr>
+              <tr><td>Сообщения из групп</td><td><span class="zh">群消息</span><span class="py">qún xiāoxi</span></td><td>🔘 Вкл: уведомлять о сообщениях в группах.</td><td>Вкл, но группы полезно «заглушить» отдельно</td></tr>
+              <tr><td>Уведомления о друзьях</td><td><span class="zh">好友通知</span><span class="py">hǎoyǒu tōngzhī</span></td><td>🔘 Вкл: заявки в друзья, добавления, дни рождения.</td><td><b>Вкл</b></td></tr>
+              <tr><td>Уведомления групп</td><td><span class="zh">群通知</span><span class="py">qún tōngzhī</span></td><td>🔘 Вкл: приглашения в группы, объявления администраторов.</td><td><b>Вкл</b></td></tr>
+              <tr><td>Другое</td><td><span class="zh">其他</span><span class="py">qítā</span></td><td>🔘 Вкл: системные сообщения, сервисные объявления Tencent.</td><td>Можно выкл</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.2 提醒设置 — Настройки напоминаний</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Встряска окна</td><td><span class="zh">允许好友抖动我的窗口</span><span class="py">yǔnxǔ hǎoyǒu dǒudòng wǒ de chuāngkǒu</span></td><td>🔘 Вкл: друг может «тряхнуть» ваше окно (старая фича QQ — окно дёргается и звучит). Выкл: встряска игнорируется.</td><td><b>Выкл</b> — спасёт от «шутников»</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.3 提示音 — Звуки уведомлений</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Звук нового сообщения</td><td><span class="zh">新消息提示音</span><span class="py">xīn xiāoxi tíshìyīn</span></td><td>🔘 Вкл/выкл звуковые оповещения вообще.</td><td><b>Вкл</b></td></tr>
+              <tr><td>Источник звука — друзья</td><td><span class="zh">好友消息声音</span><span class="py">hǎoyǒu xiāoxi shēngyīn</span></td><td>📋 Выбор wav-файла из папки QQ: <b>msg.wav</b> (стандартный «динь»), <b>system.wav</b> (системный), другие файлы в папке <code>\resource\sound</code>.</td><td>msg.wav — классика</td></tr>
+              <tr><td>Источник звука — группы</td><td><span class="zh">群消息声音</span><span class="py">qún xiāoxi shēngyīn</span></td><td>📋 Отдельный звук для групп: тот же список (msg.wav, system.wav…).</td><td>Другой звук — сразу слышно, что это группа</td></tr>
+              <tr><td>Источник звука — системные</td><td><span class="zh">系统消息声音</span><span class="py">xìtǒng xiāoxi shēngyīn</span></td><td>📋 Звук для системных событий (вход, обновление, заявка).</td><td>system.wav</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip"><b>Как заменить звук на свой:</b> положите файл <code>.wav</code> в папку звуков QQ, затем вернитесь в этот список — он появится в выпадающем меню. Формат только WAV, не MP3.</div>
+
+        <h3>4.4 更多 — Дополнительные</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Мини-программы</td><td><span class="zh">小程序通知</span><span class="py">xiǎochéngxù tōngzhī</span></td><td>🔘 Уведомления от мини-приложений внутри QQ.</td><td>Выкл — их слишком много</td></tr>
+              <tr><td>Почта</td><td><span class="zh">邮件提醒</span><span class="py">yóujiàn tíxǐng</span></td><td>🔘 Оповещение о новых письмах QQ Mail.</td><td>Вкл, если пользуетесь почтой</td></tr>
+              <tr><td>Ферма / игры</td><td><span class="zh">农场</span><span class="py">nóngchǎng</span></td><td>🔘 Игровые напоминания («созрело», «энергия»).</td><td><b>Выкл</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.5 托盘提醒 — Напоминания в трее</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Мигание аватара</td><td><span class="zh">头像闪烁</span><span class="py">tóuxiàng shǎnshuò</span></td><td>🔘 Вкл: при новом сообщении иконка в трее мигает.</td><td><b>Вкл</b></td></tr>
+              <tr><td>Панель сообщений</td><td><span class="zh">消息面板</span><span class="py">xiāoxi miànbǎn</span></td><td>🔘 Вкл: рядом с треем появляется всплывающая мини-панель со списком новых сообщений.</td><td><b>Вкл</b> — самое заметное</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.6 桌面弹窗 — Всплывающие уведомления на рабочем столе</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Тип уведомлений</td><td><span class="zh">通知类型</span><span class="py">tōngzhī lèixíng</span></td><td>📋 <b>Windows通知</b> (<span class="zh">Windows通知</span>) — стандартный баннер Windows справа снизу, попадает в «Центр уведомлений». <b>QQ弹窗</b> — собственное окошко QQ в углу.</td><td><b>Windows通知</b> — не перекрывает экран</td></tr>
+              <tr><td>Показывать подробности</td><td><span class="zh">显示消息详情</span><span class="py">xiǎnshì xiāoxi xiángqíng</span></td><td>🔘 Вкл: в баннере виден текст сообщения. Выкл: только «У вас новое сообщение».</td><td><b>Выкл</b> при работе в офисе</td></tr>
+              <tr><td>Категории</td><td><span class="zh">通知分类</span><span class="py">tōngzhī fēnlèi</span></td><td>🔘 Галочки по типам (друзья / группы / системные) — какие именно показывать в баннере.</td><td>Друзья — да, группы — по необходимости</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.7 左侧栏应用 — Приложения на левой панели</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>QQ空间 (Qzone)</td><td><span class="zh">QQ空间</span><span class="py">QQ kōngjiān</span></td><td>🔘 Вкл: иконка соцсети-дневника в левой панели + уведомления о комментариях.</td><td>Выкл, если не пользуетесь</td></tr>
+              <tr><td>Каналы</td><td><span class="zh">频道</span><span class="py">píndào</span></td><td>🔘 Вкл: показывать раздел публичных каналов.</td><td>По вкусу</td></tr>
+              <tr><td>Игровой центр</td><td><span class="zh">游戏中心</span><span class="py">yóuxì zhōngxīn</span></td><td>🔘 Вкл: иконка игр и промо-уведомления.</td><td><b>Выкл</b></td></tr>
+              <tr><td>Мини-программы</td><td><span class="zh">小程序</span><span class="py">xiǎochéngxù</span></td><td>🔘 Вкл: быстрый доступ к магазину мини-приложений.</td><td>По необходимости</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 5. ХРАНИЛИЩЕ ================= -->
+      <section class="card" id="opt-storage">
+        <h2><span class="chip-num">05</span>Настройки — Хранилище <span class="zh" style="font-size:14px;color:var(--muted)">存储管理</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">存储管理</span></b> (cúnchǔ guǎnlǐ — «управление хранилищем»). Здесь видно, сколько места занимает QQ, и здесь же его чистят.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Занято на диске</td><td><span class="zh">已用空间</span><span class="py">yǐ yòng kōngjiān</span></td><td>Общий размер кэша с разбивкой: чаты, картинки, видео, файлы, логи.</td><td>Проверяйте, если диск «полный»</td></tr>
+              <tr><td>Очистить кэш</td><td><span class="zh">清理缓存</span><span class="py">qīnglǐ huǎncún</span></td><td>🔘 Кнопка: удаляет временные файлы, картинки-превью и старые видео. <b>История переписки сохраняется.</b></td><td>Раз в 1–2 месяца</td></tr>
+              <tr><td>Управление чатами</td><td><span class="zh">聊天记录管理</span><span class="py">liáotiān jìlù guǎnlǐ</span></td><td>🔘 Окно: удаление истории по контакту/группе, поиск, экспорт в файл.</td><td>Перед удалением — экспорт</td></tr>
+              <tr><td>Путь хранения файлов</td><td><span class="zh">文件存储路径</span><span class="py">wénjiàn cúnchǔ lùjìng</span></td><td>Показывает папку, куда QQ складывает принятые файлы (обычно <code>Documents\Tencent Files\&lt;QQ-номер&gt;</code>). Кнопка <span class="zh">更改</span> — сменить.</td><td><b>Перенесите на диск D</b>, если C маленький</td></tr>
+              <tr><td>Автоочистка</td><td><span class="zh">自动清理</span><span class="py">zìdòng qīnglǐ</span></td><td>📋 <b>从不</b> (<span class="zh">从不</span>), <b>7 дней</b> (<span class="zh">7天</span>), <b>30 дней</b> (<span class="zh">30天</span>) — старые файлы удаляются автоматически.</td><td><b>30天</b> — баланс места и истории</td></tr>
+              <tr><td>Открыть папку</td><td><span class="zh">打开文件夹</span><span class="py">dǎkāi wénjiànjiā</span></td><td>🔘 Открывает папку QQ в проводнике Windows — можно удалить лишнее вручную.</td><td>Полезно при «распухании» папки</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="warn"><b>⚠ Не удаляйте всю папку <code>Tencent Files</code> целиком</b> при выключенном QQ — вы потеряете принятые файлы и локальную историю. Правильный путь: «Очистить кэш» внутри настроек.</div>
+      </section>
+
+      <!-- ================= 6. АУДИО/ВИДЕО ================= -->
+      <section class="card" id="opt-av">
+        <h2><span class="chip-num">06</span>Настройки — Аудио/видео звонки <span class="zh" style="font-size:14px;color:var(--muted)">音视频通话</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">音视频通话</span></b> (yīnshìpín tōnghuà). Здесь выбираются камера, микрофон и динамики — иначе звонок пойдёт «в никуда».</p>
+
+        <h3>6.1 视频 — Видео</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Камера</td><td><span class="zh">摄像头</span><span class="py">shèxiàngtóu</span></td><td>📋 Выпадающий список всех найденных камер. Ниже — окно предпросмотра, чтобы проверить картинку до звонка.</td><td>Выберите встроенную или USB-камеру; если список пуст — проверьте драйвер</td></tr>
+              <tr><td>Разрешение / качество</td><td><span class="zh">画质</span><span class="py">huàzhì</span></td><td>📋 <b>流畅</b> (liúchàng — «плавно», низкое), <b>标清</b> (SD), <b>高清</b> (HD).</td><td><b>标清</b> при слабом интернете</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.2 音频 — Аудио</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Динамики</td><td><span class="zh">扬声器</span><span class="py">yángshēngqì</span></td><td>📋 Устройство вывода звука (колонки, наушники, гарнитура).</td><td>Наушники — меньше эха</td></tr>
+              <tr><td>Громкость вывода</td><td><span class="zh">输出音量</span><span class="py">shūchū yīnliàng</span></td><td>🎚 Ползунок 0–100. Влево — тише, вправо — громче.</td><td>60–70, чтобы не «фонило» в микрофон</td></tr>
+              <tr><td>Микрофон</td><td><span class="zh">麦克风</span><span class="py">màikèfēng</span></td><td>📋 Устройство ввода. Рядом индикатор уровня — говорит ли микрофон вообще.</td><td>Выберите гарнитуру, не «Stereo Mix»</td></tr>
+              <tr><td>Громкость ввода</td><td><span class="zh">输入音量</span><span class="py">shūrù yīnliàng</span></td><td>🎚 Ползунок 0–100. Следите за индикатором: зелёный при разговоре, красный — перегрузка.</td><td>70–80</td></tr>
+              <tr><td>Шумоподавление</td><td><span class="zh">降噪</span><span class="py">jiàngzào</span></td><td>🔘 Вкл: убирает фоновый шум (вентилятор, улица). Иногда «съедает» тихую речь.</td><td><b>Вкл</b> дома/в офисе</td></tr>
+              <tr><td>Тест оборудования</td><td><span class="zh">测试</span><span class="py">cèshì</span></td><td>🔘 Кнопка проверки: записывает и проигрывает короткий фрагмент.</td><td>Пройдите один раз после установки</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 7. ГОРЯЧИЕ КЛАВИШИ ================= -->
+      <section class="card" id="opt-keys">
+        <h2><span class="chip-num">07</span>Настройки — Горячие клавиши <span class="zh" style="font-size:14px;color:var(--muted)">快捷键</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">快捷键</span></b> (kuàijiéjiàn). Список системных сочетаний QQ; каждое можно переназначить.</p>
+
+        <h3>Как настроить</h3>
+        <ol>
+          <li>Откройте <span class="zh">设置</span> → <span class="zh">快捷键</span>.</li>
+          <li>Найдите строку с нужным действием (список ниже).</li>
+          <li>Кликните по текущей комбинации — поле станет редактируемым.</li>
+          <li>Нажмите новое сочетание клавиш. Если оно занято — появится предупреждение <span class="zh">冲突</span> (chōngtū — «конфликт»).</li>
+          <li>Кнопка <span class="zh">恢复默认</span> (huīfù mòrèn) — сброс всех на стандартные.</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Действие</th><th>Китайская надпись</th><th>Стандартное сочетание</th><th>Примечание</th></tr></thead>
+            <tbody>
+              <tr><td>Вызов главной панели</td><td><span class="zh">打开主面板</span><span class="py">dǎkāi zhǔ miànbǎn</span></td><td><code>Ctrl + Alt + Z</code></td><td>Работает из любой программы</td></tr>
+              <tr><td>Снимок экрана</td><td><span class="zh">捕捉屏幕</span><span class="py">bǔzhuō píngmù</span></td><td><code>Ctrl + Alt + A</code></td><td><b>Самая полезная функция QQ</b></td></tr>
+              <tr><td>Запись экрана</td><td><span class="zh">录屏</span><span class="py">lùpíng</span></td><td><code>Ctrl + Alt + S</code></td><td>Есть таймер и микрофон</td></tr>
+              <tr><td>Распознавание текста (OCR)</td><td><span class="zh">屏幕识图</span><span class="py">píngmù shìtú</span></td><td><code>Ctrl + Alt + O</code></td><td>Выделяет текст с картинки</td></tr>
+              <tr><td>Открыть сообщение / чат</td><td><span class="zh">打开消息</span><span class="py">dǎkāi xiāoxi</span></td><td><code>Ctrl + Alt + X</code></td><td>Быстрый переход к диалогу</td></tr>
+              <tr><td>Блокировка QQ</td><td><span class="zh">锁定QQ</span><span class="py">suǒdìng QQ</span></td><td><code>Ctrl + Alt + L</code></td><td>Уходя от компьютера</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tip"><b>Минимум, который стоит выучить:</b> <code>Ctrl+Alt+A</code> (скриншот) и <code>Ctrl+Alt+Z</code> (вызов окна). Остальное — по желанию: сочетания зависят от версии и могут не совпадать с таблицей.</div>
+      </section>
+
+      <!-- ================= 8. РАЗРЕШЕНИЯ ================= -->
+      <section class="card" id="opt-perm">
+        <h2><span class="chip-num">08</span>Настройки — Разрешения <span class="zh" style="font-size:14px;color:var(--muted)">权限</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">权限</span></b> (quánxiàn). Приватность, удалённый доступ и авторизованные каталоги.</p>
+
+        <h3>8.1 隐私 — Приватность</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Способ подтверждения при добавлении в друзья</td><td><span class="zh">加我为好友时需要验证</span><span class="py">jiā wǒ wéi hǎoyǒu shí xūyào yànzhèng</span></td><td>📋 Три варианта: <b>需要验证</b> (xūyào yànzhèng) — «требуется проверка»: заявка приходит вам, вы подтверждаете вручную. <b>允许所有人</b> (yǔnxǔ suǒyǒu rén) — «разрешить всем»: добавляют без спроса. <b>拒绝所有人</b> (jùjué suǒyǒu rén) — «запретить всем»: заявки отклоняются автоматически.</td><td><b>需要验证</b> — обязательно</td></tr>
+              <tr><td>Кто видит мой статус</td><td><span class="zh">在线状态可见范围</span><span class="py">zàixiàn zhuàngtài kějiàn fànwéi</span></td><td>📋 <b>所有人</b> / <b>только друзья</b> (<span class="zh">仅好友</span>) / <b>никто</b> (<span class="zh">任何人</span>).</td><td>仅好友</td></tr>
+              <tr><td>Поиск меня по номеру</td><td><span class="zh">允许通过QQ号找到我</span><span class="py">yǔnxǔ tōngguò QQ hào zhǎodào wǒ</span></td><td>🔘 Вкл: любой, кто знает ваш QQ-номер, найдёт аккаунт в поиске.</td><td>Вкл — иначе вас не добавят</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8.2 远程桌面 — Удалённый доступ к компьютеру</h3>
+        <p>QQ умеет удалённо управлять вашим ПК (как TeamViewer). Здесь — история и активные подключения.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Список устройств</td><td><span class="zh">设备列表</span><span class="py">shèbèi lièbiǎo</span></td><td>Таблица: кто, с какого устройства, когда подключался.</td><td>Проверяйте раз в месяц</td></tr>
+              <tr><td>Статус</td><td><span class="zh">状态</span><span class="py">zhuàngtài</span></td><td>📋 <b>在线</b> (<span class="zh">在线</span>) — подключение активно прямо сейчас; <b>离线</b> (<span class="zh">离线</span>) — сеанс завершён.</td><td>«在线» без вашего ведома = тревога</td></tr>
+              <tr><td>Время</td><td><span class="zh">上次连接时间</span><span class="py">shàngcì liánjiē shíjiān</span></td><td>Дата и время последнего сеанса.</td><td>Незнакомое время — смените пароль</td></tr>
+              <tr><td>Отключить</td><td><span class="zh">断开</span><span class="py">duànkāi</span></td><td>🔘 Кнопка разрыва текущего удалённого сеанса.</td><td>Жмите сразу при подозрении</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8.3 授权目录 — Авторизованные каталоги</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Авторизованные каталоги</td><td><span class="zh">授权目录</span><span class="py">shòuquán mùlù</span></td><td>Папки на диске, к которым QQ (или его мини-программы) имеет доступ на чтение/запись. Кнопки <span class="zh">添加</span> (добавить) и <span class="zh">删除</span> (удалить).</td><td><b>Оставьте минимум</b> — только папку загрузок</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8.4 保持电脑运行 — Поддержание работы ПК</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Режим энергосбережения / бодрствования</td><td><span class="zh">保持电脑唤醒</span><span class="py">bǎochí diànnǎo huànxǐng</span></td><td>📋 <b>从不</b> (<span class="zh">从不</span>) — ПК засыпает как обычно; <b>总是</b> (<span class="zh">总是</span>) — QQ не даёт компьютеру уснуть никогда; <b>仅在接通电源时</b> (<span class="zh">仅在连接电源时</span>) — только от розетки.</td><td><b>仅在接通电源时</b> — ноутбук не сядет в дороге</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="warn"><b>⚠ Зачем это вообще:</b> QQ держит ПК «бодрым», чтобы получать удалённый доступ и файлы. Если не пользуетесь удалённым доступом — ставьте «从不», иначе ноутбук будет шуметь и жечь батарею.</div>
+      </section>
+
+      <!-- ================= 9. ВХОД ================= -->
+      <section class="card" id="opt-login">
+        <h2><span class="chip-num">09</span>Настройки — Вход <span class="zh" style="font-size:14px;color:var(--muted)">登录设置</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">登录设置</span></b> (dēnglù shèzhì). Автозапуск, автовход и подтверждение входа с телефона.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Автозапуск QQ при включении ПК</td><td><span class="zh">开机时自动启动QQ</span><span class="py">kāijī shí zìdòng qǐdòng QQ</span></td><td>🔘 Вкл: QQ стартует вместе с Windows и сразу начинает принимать сообщения.</td><td><b>Вкл</b> — иначе пропустите сообщения</td></tr>
+              <tr><td>Автовход в аккаунт</td><td><span class="zh">自动登录</span><span class="py">zìdòng dēnglù</span></td><td>🔘 Вкл: при запуске QQ входит без пароля и QR-кода (использует сохранённый токен).</td><td>Только на личном ПК</td></tr>
+              <tr><td>Вход по паролю после выхода</td><td><span class="zh">退出后需要密码登录</span><span class="py">tuìchū hòu xūyào mìmǎ dēnglù</span></td><td>🔘 Вкл: после «退出登录» потребуется ввести пароль. Выкл: можно войти по сохранённому профилю. Альтернатива — <b>вход по QR-коду</b> (<span class="zh">扫码登录</span>, sǎomǎ dēnglù) со смартфона.</td><td>QR-код удобнее и безопаснее пароля</td></tr>
+              <tr><td>Подтверждение входа с телефона</td><td><span class="zh">手机确认登录</span><span class="py">shǒujī quèrèn dēnglù</span></td><td>🔘 Вкл: при входе на новом устройстве на телефон приходит запрос «Это вы?» — надо подтвердить в мобильном QQ.</td><td><b>Вкл</b> — главная защита от угона</td></tr>
+              <tr><td>Выход со всех устройств</td><td><span class="zh">退出所有设备</span><span class="py">tuìchū suǒyǒu shèbèi</span></td><td>🔘 Кнопка: разлогинивает аккаунт везде, кроме текущего места.</td><td>Если потеряли телефон</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 10. ПРИВЯЗКА ================= -->
+      <section class="card" id="opt-bind">
+        <h2><span class="chip-num">10</span>Настройки — Привязка и авторизация <span class="zh" style="font-size:14px;color:var(--muted)">绑定与授权</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">绑定与授权</span></b> (bǎngdìng yǔ shòuquán). Кто и что имеет доступ к вашему аккаунту QQ.</p>
+
+        <h3>10.1 绑定第三方账号 — Привязка сторонних аккаунтов</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Привязка WeChat</td><td><span class="zh">微信</span><span class="py">Wēixìn</span> / <span class="zh">绑定微信</span> (bǎngdìng Wēixìn)</td><td>🔘 Связывает QQ с аккаунтом WeChat: единый вход, обмен файлами, восстановление доступа. Кнопка <span class="zh">解绑</span> (jiěbǎng) — отвязать.</td><td>Привязывайте <b>только на своём</b> телефоне</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>10.2 微信小程序授权 — Авторизация мини-программ WeChat</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Список авторизованных мини-программ</td><td><span class="zh">小程序授权</span><span class="py">xiǎochéngxù shòuquán</span></td><td>Перечень мини-приложений (в т. ч. <b>R8</b> и подобные), которым вы разрешили вход через QQ. У каждого — кнопка отзыва.</td><td>Чистите раз в квартал</td></tr>
+              <tr><td>Отозвать доступ</td><td><span class="zh">取消授权</span><span class="py">qǔxiāo shòuquán</span></td><td>🔘 Немедленно разрывает связь: приложение больше не увидит ваш ник и аватар.</td><td>Всё незнакомое — отзывать</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>10.3 第三方应用授权 — Авторизация сторонних приложений</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Мобильные приложения</td><td><span class="zh">移动应用</span><span class="py">yídòng yìngyòng</span></td><td>Приложения на телефоне, входившие через «Войти с QQ».</td><td>Оставляйте 2–3 нужных</td></tr>
+              <tr><td>Сетевые (веб) приложения</td><td><span class="zh">网站应用</span><span class="py">wǎngzhàn yìngyòng</span></td><td>Сайты с кнопкой «QQ登录» — форумы, магазины, игровые порталы.</td><td>Отзывайте после покупки</td></tr>
+              <tr><td>Мини-игры</td><td><span class="zh">小游戏</span><span class="py">xiǎo yóuxì</span></td><td>Игры внутри QQ, получившие доступ к профилю.</td><td>Массово отзывайте</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="warn"><b>⚠ Безопасно ли привязывать WeChat к QQ?</b> Сама привязка — официальная функция Tencent, технически безопасна. Риск в другом: если кто-то получит доступ к вашему WeChat, он получит и путь к QQ. Поэтому привязывайте только при включённой двухфакторной защите и подтверждении входа с телефона (раздел 9).</div>
+      </section>
+
+      <!-- ================= 11. СУПЕР-ПАЛИТРА ================= -->
+      <section class="card" id="opt-palette">
+        <h2><span class="chip-num">11</span>Настройки — Супер-палитра <span class="zh" style="font-size:14px;color:var(--muted)">超级调色盘</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">超级调色盘</span></b> (chāojí tiáosèpán) либо кнопка <span class="zh">调色盘</span> в нижнем меню главной панели.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Основной цвет</td><td><span class="zh">主色调</span><span class="py">zhǔsèdiào</span></td><td>🎚 Палитра + ползунки насыщенности/яркости. Меняет цвет акцентов, кнопок, подсветки активного чата.</td><td>Не увлекайтесь: тёмный фон + яркий акцент</td></tr>
+              <tr><td>Фон окна</td><td><span class="zh">窗口背景</span><span class="py">chuāngkǒu bèijǐng</span></td><td>Цвет или картинка под списком чатов.</td><td>Тёмный однотонный — меньше устают глаза</td></tr>
+              <tr><td>Прозрачность</td><td><span class="zh">透明度</span><span class="py">tòumíngdù</span></td><td>🎚 0–100 %: насколько фон просвечивает.</td><td>85–100 %</td></tr>
+              <tr><td>Готовые схемы</td><td><span class="zh">推荐配色</span><span class="py">tuījiàn pèisè</span></td><td>📋 Наборы от Tencent: «тёмный синий», «мохито», «розовый», «чёрное золото» (VIP).</td><td>«Тёмный синий» — универсально</td></tr>
+              <tr><td>Сброс</td><td><span class="zh">恢复默认</span><span class="py">huīfù mòrèn</span></td><td>🔘 Возврат к стандартным цветам клиента.</td><td>Если «всё стало нечитаемым»</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 12. О QQ ================= -->
+      <section class="card" id="opt-about">
+        <h2><span class="chip-num">12</span>Настройки — О QQ <span class="zh" style="font-size:14px;color:var(--muted)">关于QQ</span></h2>
+        <p class="lead">Путь: <b><span class="zh">设置</span> → <span class="zh">关于QQ</span></b> (guānyú QQ). Служебная вкладка: версия, обновления, юридические ссылки.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Номер версии</td><td><span class="zh">版本号</span><span class="py">bǎnběnhào</span></td><td>Показывает версию клиента (например <code>9.9.x</code>) и разрядность. Пригодится при поиске инструкций.</td><td>Сверяйте при проблемах</td></tr>
+              <tr><td>Проверить обновления</td><td><span class="zh">检查更新</span><span class="py">jiǎnchá gēngxīn</span></td><td>🔘 Ручная проверка новой версии.</td><td>—</td></tr>
+              <tr><td>Официальный сайт</td><td><span class="zh">官方网站</span><span class="py">guānfāng wǎngzhàn</span></td><td>Ссылка на <a href="https://im.qq.com" target="_blank" rel="noopener">im.qq.com</a> — там только китайский.</td><td>Единственный безопасный источник установщика</td></tr>
+              <tr><td>Пользовательское соглашение</td><td><span class="zh">用户协议</span><span class="py">yònghù xiéyì</span></td><td>Условия использования (на китайском).</td><td>—</td></tr>
+              <tr><td>Политика конфиденциальности</td><td><span class="zh">隐私政策</span><span class="py">yǐnsī zhèngcè</span></td><td>Что Tencent собирает и хранит.</td><td>Стоит прочитать хотя бы заголовки</td></tr>
+              <tr><td>Обратная связь</td><td><span class="zh">意见反馈</span><span class="py">yìjiàn fǎnkuì</span></td><td>Форма жалобы/предложения (китайский язык, аккаунт QQ).</td><td>Для баг-репортов</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 13. ОКНО «ФАЙЛЫ» ================= -->
+      <section class="card" id="files">
+        <h2><span class="chip-num">13</span>Окно «Файлы» <span class="zh" style="font-size:14px;color:var(--muted)">文件</span></h2>
+        <p class="lead">Путь: <b>☰ (нижнее меню) → <span class="zh">文件</span></b> (wénjiàn). Отдельное окно-файловый менеджер QQ: всё, что вы когда-либо отправляли и получали.</p>
+
+        <div class="mock-win" aria-hidden="true">
+          <div class="tb"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span style="margin-left:8px">文件</span></div>
+          <div class="body">
+            <div class="side">
+              <div class="on">全部文件</div>
+              <div>最近</div>
+              <div>发送者</div>
+              <div>聊天</div>
+              <div>群文件</div>
+              <div>QQ闪传</div>
+              <div>微云</div>
+              <div>腾讯文档</div>
+            </div>
+            <div class="pane">
+              <div class="line"><span>搜索文件名…</span><span style="opacity:.6">筛选 ▾</span></div>
+              <div class="line"><span style="opacity:.55">📄 документ.pdf · 2,4 МБ</span><span style="opacity:.45">12.03</span></div>
+              <div class="line"><span style="opacity:.55">🖼 фото.jpg · 840 КБ</span><span style="opacity:.45">11.03</span></div>
+              <div class="line"><span style="opacity:.55">📦 архив.zip · 18 МБ</span><span style="opacity:.45">09.03</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="mock-caption">Схема: сверху — строка поиска и управление окном, слева — категории, справа — список файлов.</p>
+
+        <h3>13.1 顶部面板 — Верхняя панель</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Поиск файлов</td><td><span class="zh">搜索文件</span><span class="py">sōusuǒ wénjiàn</span></td><td>Ищет по имени файла во всех категориях. Можно вводить латиницей.</td><td>Ищите по расширению: <code>pdf</code>, <code>jpg</code></td></tr>
+              <tr><td>Кнопки управления окном</td><td><span class="zh">— □ ✕</span></td><td>Свернуть / развернуть / закрыть. Закрытие окна не удаляет файлы.</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>13.2 左侧菜单 — Левое меню</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Все файлы</td><td><span class="zh">全部文件</span><span class="py">quánbù wénjiàn</span></td><td>Полный список: и полученные, и отправленные, по дате.</td><td>Основная категория</td></tr>
+              <tr><td>Недавние</td><td><span class="zh">最近</span><span class="py">zuìjìn</span></td><td>Файлы за последние дни — самое частое место, куда вы заглянете.</td><td><b>Начните отсюда</b></td></tr>
+              <tr><td>Отправители</td><td><span class="zh">发送者</span><span class="py">fāsòngzhě</span></td><td>Группировка по людям/группам: «кто мне что прислал».</td><td>Удобно для поиска «того файла от коллеги»</td></tr>
+              <tr><td>Чаты</td><td><span class="zh">聊天</span><span class="py">liáotiān</span></td><td>Файлы, сгруппированные по диалогам.</td><td>—</td></tr>
+              <tr><td>Файлы групп</td><td><span class="zh">群文件</span><span class="py">qún wénjiàn</span></td><td>Общие папки групповых чатов — файл хранится на сервере и доступен всем участникам.</td><td>Смотрите срок хранения!</td></tr>
+              <tr><td>QQ Flash Transfer</td><td><span class="zh">QQ闪传</span><span class="py">QQ shǎnchuán</span></td><td>История быстрых передач (P2P/через сервер) между устройствами.</td><td>См. FAQ «Что такое Flash Transfer»</td></tr>
+              <tr><td>Облако Weiyun</td><td><span class="zh">微云</span><span class="py">Wēiyún</span></td><td>Облачное хранилище Tencent (аналог OneDrive). Требует отдельного входа.</td><td>Бесплатный лимит невелик</td></tr>
+              <tr><td>Документы Tencent</td><td><span class="zh">腾讯文档</span><span class="py">Téngxùn wéndàng</span></td><td>Онлайн-документы Tencent Docs: таблицы, тексты, презентации.</td><td>Для совместной правки</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>13.3 按钮 действий</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Flash Transfer</td><td><span class="zh">闪传</span><span class="py">shǎnchuán</span></td><td>🔘 Быстрая передача файла: генерирует ссылку/код, по которому файл скачивают с другого устройства.</td><td>Для больших файлов</td></tr>
+              <tr><td>Отправить на телефон</td><td><span class="zh">发送到手机</span><span class="py">fāsòng dào shǒujī</span></td><td>🔘 Перекидывает выбранный файл на ваш мобильный QQ (через «Мои устройства»).</td><td><b>Самый надёжный способ</b> «перекинуть себе»</td></tr>
+              <tr><td>Импорт из галереи</td><td><span class="zh">从相册导入</span><span class="py">cóng xiàngcè dǎorù</span></td><td>🔘 Загрузка картинок из локальной папки/галереи в файловое хранилище QQ.</td><td>—</td></tr>
+              <tr><td>Новый документ</td><td><span class="zh">新建文档</span><span class="py">xīnjiàn wéndàng</span></td><td>🔘 Создаёт онлайн-документ Tencent Docs прямо из окна файлов.</td><td>Требует входа в Tencent Docs</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>13.4 筛选 и пустое состояние</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Элемент интерфейса</th><th>Китайская надпись</th><th>Что делает</th><th>Рекомендация</th></tr></thead>
+            <tbody>
+              <tr><td>Фильтр</td><td><span class="zh">筛选</span><span class="py">shāixuǎn</span></td><td>📋 Фильтр по типу (<span class="zh">图片</span> — картинки, <span class="zh">文档</span> — документы, <span class="zh">视频</span> — видео, <span class="zh">压缩包</span> — архивы) и по времени (<span class="zh">今天</span> — сегодня, <span class="zh">本周</span> — неделя, <span class="zh">本月</span> — месяц).</td><td>Быстрее, чем поиск по имени</td></tr>
+              <tr><td>Пустое состояние</td><td><span class="zh">暂无文件</span><span class="py">zàn wú wénjiàn</span></td><td>«Файлов нет» — показывается, если категория пуста или фильтр слишком узкий.</td><td>Сбросьте фильтр или смените категорию</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= 14. FAQ ================= -->
+      <section class="card" id="faq">
+        <h2><span class="chip-num">14</span>FAQ / Частые вопросы</h2>
+        <p class="lead">Короткие ответы на то, что спрашивают чаще всего.</p>
+
+        <details open>
+          <summary>Не могу найти нужную настройку — что делать?</summary>
+          <div class="ans">
+            <p>Три шага, которые закрывают почти все случаи:</p>
+            <ol>
+              <li><b>Откройте <span class="zh">设置</span> и пройдите по списку слева сверху вниз</b> — категорий немного: 基本设置, 通知, 存储管理, 音视频通话, 快捷键, 权限, 登录设置, 绑定与授权, 超级调色盘, 关于QQ.</li>
+              <li><b>Ищите по иконке, а не по тексту.</b> Тумблер — это 🔘, список — 📋, ползунок — 🎚. Часто нужное находится визуально быстрее, чем по иероглифам.</li>
+              <li><b>Используйте поиск на этой странице</b> (строка сверху): введите русское слово, иероглиф или пиньинь — памятка покажет раздел.</li>
+            </ol>
+            <p>Если настройки нет вовсе — скорее всего она есть только в мобильном QQ или доступна лишь VIP-аккаунтам.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Интерфейс на китайском, как вообще ориентироваться?</summary>
+          <div class="ans">
+            <p>Запомните пять иероглифов — и вы уже не потеряетесь:</p>
+            <ul>
+              <li><b><span class="zh">设置</span></b> (shèzhì) — настройки. Шестерёнка ⚙ внизу левой панели.</li>
+              <li><b><span class="zh">通知</span></b> (tōngzhī) — уведомления.</li>
+              <li><b><span class="zh">文件</span></b> (wénjiàn) — файлы.</li>
+              <li><b><span class="zh">关于QQ</span></b> (guānyú) — «о программе».</li>
+              <li><b><span class="zh">确定</span></b> / <b><span class="zh">取消</span></b> (quèdìng / qǔxiāo) — «ОК» / «Отмена». Эти две кнопки в диалогах всегда справа, «ОК» — левее.</li>
+            </ul>
+            <p>Полезно: держите под рукой переводчик со <b>снимком экрана</b> — QQ сам умеет делать скриншот по <code>Ctrl+Alt+A</code>, а картинку можно скормить переводчику.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Где хранятся файлы, полученные через QQ?</summary>
+          <div class="ans">
+            <p>По умолчанию — в папке пользователя Windows:</p>
+            <p><code>C:\Users\&lt;имя&gt;\Documents\Tencent Files\&lt;ваш QQ-номер&gt;\FileRecv</code></p>
+            <p>Точный путь смотрите в <b><span class="zh">设置</span> → <span class="zh">存储管理</span> → <span class="zh">文件存储路径</span></b>, кнопка <span class="zh">更改</span> позволяет перенести её на другой диск.</p>
+            <p>Внутри папки номера есть подпапки: <code>FileRecv</code> — принятые файлы, <code>Image</code> — картинки, <code>Video</code> — видео, <code>Audio</code> — голосовые.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как очистить кэш?</summary>
+          <div class="ans">
+            <p><b><span class="zh">设置</span> → <span class="zh">存储管理</span> → <span class="zh">清理缓存</span></b>. Откроется список категорий с размерами — отметьте нужные и подтвердите.</p>
+            <p>Важно: «清理缓存» удаляет <b>временные файлы и превью</b>, история переписки остаётся. Если нужно удалить и её — это другая кнопка, <span class="zh">聊天记录管理</span>, и она <b>необратима</b>.</p>
+            <p>Совет: перед любой чисткой сделайте экспорт истории в файл — так у вас останется резервная копия.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Почему не приходят уведомления?</summary>
+          <div class="ans">
+            <p>Проверяйте по порядку — в 9 случаях из 10 виноват один из первых трёх пунктов:</p>
+            <ol>
+              <li><b>QQ свёрнут «не туда».</b> <span class="zh">设置</span> → <span class="zh">基本设置</span> → <span class="zh">关闭主面板时</span>: должно быть <b>最小化到托盘</b>, а не <b>退出QQ</b>.</li>
+              <li><b>Выключены сами уведомления.</b> <span class="zh">设置</span> → <span class="zh">通知</span> → проверьте <span class="zh">好友消息</span> и <span class="zh">群消息</span>.</li>
+              <li><b>Режим «Не беспокоить» / статус.</b> Если стоит <span class="zh">忙碌</span> или включён «не беспокоить», баннеры подавляются.</li>
+              <li><b>Windows блокирует.</b> Параметры Windows → Система → Уведомления: разрешено ли QQ показывать баннеры; там же «Не беспокоить» и режим фокусировки.</li>
+              <li><b>Конкретный чат заглушён.</b> В самом чате откройте настройки группы и проверьте <span class="zh">消息免打扰</span> (miǎndǎrǎo — «не беспокоить»).</li>
+            </ol>
+          </div>
+        </details>
+
+        <details>
+          <summary>Как сменить тему оформления?</summary>
+          <div class="ans">
+            <p>Два пути:</p>
+            <ul>
+              <li><b>Быстро:</b> нижнее меню главной панели → <span class="zh">调色盘</span> (tiáosèpán) — там переключатель светлая/тёмная и готовые схемы.</li>
+              <li><b>Полноценно:</b> <span class="zh">设置</span> → <span class="zh">基本设置</span> → блок <span class="zh">外观</span>: <span class="zh">跟随系统</span> / <span class="zh">浅色</span> / <span class="zh">深色</span>. Тонкая настройка цветов — в <span class="zh">超级调色盘</span> (раздел 11).</li>
+            </ul>
+            <p>Тема привязана к аккаунту и синхронизируется между устройствами.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Что такое Flash Transfer (闪传)?</summary>
+          <div class="ans">
+            <p><b><span class="zh">闪传</span></b> (shǎnchuán, «мгновенная передача») — ускоренный канал передачи файлов QQ. Работает так: файл загружается на сервер Tencent (или идёт напрямую между устройствами по P2P), а получатель скачивает его по ссылке или коду — <b>без ожидания в чате</b>.</p>
+            <p>Где встречается: тумблер <span class="zh">拖拽发送文件时使用闪传</span> в общих настройках, отдельная категория <span class="zh">QQ闪传</span> в окне «Файлы», кнопка <span class="zh">闪传</span> там же.</p>
+            <p><b>Плюсы:</b> большие файлы, скорость, докачка. <b>Минусы:</b> файл проходит через серверы Tencent — для конфиденциальных документов лучше обычная отправка или архив с паролем.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Безопасно ли привязывать WeChat к QQ?</summary>
+          <div class="ans">
+            <p>Технически — да: это официальная функция Tencent, оба сервиса принадлежат одной компании, привязка даёт единый вход и упрощает восстановление доступа.</p>
+            <p>Но помните о связанных рисках:</p>
+            <ul>
+              <li>Взлом одного аккаунта может дать путь ко второму — включите <b>подтверждение входа с телефона</b> (<span class="zh">手机确认登录</span>) в разделе «Вход».</li>
+              <li>Не привязывайте аккаунт на чужом или рабочем телефоне.</li>
+              <li>Раз в квартал проверяйте <span class="zh">绑定与授权</span>: отзывайте незнакомые мини-программы и старые сайты.</li>
+              <li>Отвязка (<span class="zh">解绑</span>) возможна в любой момент, но восстановление доступа после неё снова потребует пароля/QR.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- ================= 15. ПОДВАЛ ================= -->
+      <section class="card" id="footer">
+        <h2><span class="chip-num">15</span>Подвал</h2>
+        <div class="site-footer">
+          <p><b>Дисклеймер.</b> Эта памятка — неофициальный справочник, составленный пользователями для пользователей. Она не связана с Tencent и не одобрена компанией.</p>
+          <p>Интерфейс QQ меняется от версии к версии: названия пунктов, их порядок и даже наличие отдельных настроек могут отличаться. <b>Переводы иероглифов приблизительные</b> — они передают смысл, а не являются официальной локализацией. Если у вас другая версия клиента, ориентируйтесь на иконки и ключевые иероглифы, а не на точный порядок строк.</p>
+          <p>Все действия в настройках вы выполняете на свой риск; перед очисткой данных делайте резервную копию истории.</p>
+          <div class="links">
+            <a href="https://im.qq.com" target="_blank" rel="noopener">Официальный сайт QQ (im.qq.com) →</a>
+            <a href="#intro">↑ Вернуться к введению</a>
+          </div>
+        </div>
+        <p class="small" style="margin-top:14px">Документ собран как одностраничный HTML-файл: без внешних библиотек, работает офлайн, тема запоминается в браузере.</p>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<button id="toTop" title="Наверх" aria-label="Наверх">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- ТЕМА ---------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = null;
+  try { saved = localStorage.getItem('qq-guide-theme'); } catch(e){}
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function syncThemeBtn(){
+    themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☾' : '☀';
+    themeBtn.title = root.getAttribute('data-theme') === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+  }
+  syncThemeBtn();
+  themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('qq-guide-theme', next); } catch(e){}
+    syncThemeBtn();
+  });
+
+  /* ---------- МОБИЛЬНОЕ МЕНЮ ---------- */
+  var sidebar = document.getElementById('sidebar');
+  var overlay = document.getElementById('overlay');
+  var menuBtn = document.getElementById('menuBtn');
+  function closeMenu(){ sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  menuBtn.addEventListener('click', function(){
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show', sidebar.classList.contains('open'));
+  });
+  overlay.addEventListener('click', closeMenu);
+
+  /* ---------- НАВИГАЦИЯ: активный раздел ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var byId = {};
+  links.forEach(function(a,i){ byId[a.getAttribute('href').slice(1)] = {link:a, sec:sections[i]}; });
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var ticking = false;
+
+  function update(){
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+    toTop.classList.toggle('show', y > 420);
+
+    var bestId = null, bestTop = -Infinity;
+    for (var i = 0; i < sections.length; i++){
+      var s = sections[i];
+      if (!s || s.classList.contains('hidden')) continue;
+      var top = s.getBoundingClientRect().top + y - 90;
+      if (top <= y && top > bestTop){ bestTop = top; bestId = s.id; }
+    }
+    if (!bestId){ bestId = sections[0] && sections[0].id; }
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + bestId);
+    });
+  }
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){ update(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      links.forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+      if (window.innerWidth <= 900) closeMenu();
+    });
+  });
+
+  /* ---------- КНОПКА НАВЕРХ ---------- */
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- ПОИСК ---------- */
+  var search = document.getElementById('search');
+  var clearBtn = document.getElementById('searchClear');
+  var noRes = document.getElementById('noRes');
+  var allSections = Array.prototype.slice.call(document.querySelectorAll('main section.card'));
+
+  // сохраняем исходный HTML, чтобы уметь снимать подсветку
+  var originals = {};
+  allSections.forEach(function(s){ originals[s.id] = s.innerHTML; });
+
+  function clearHighlights(){
+    allSections.forEach(function(s){
+      if (originals[s.id] !== undefined && s.dataset.hl === '1'){ s.innerHTML = originals[s.id]; s.dataset.hl = '0'; }
+    });
+  }
+
+  function highlight(sec, q){
+    // подсветка только текстовых узлов, без разрушения разметки
+    var walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue && n.nodeValue.toLowerCase().indexOf(q) !== -1) nodes.push(n);
+    }
+    nodes.forEach(function(node){
+      var text = node.nodeValue, low = text.toLowerCase(), idx = low.indexOf(q);
+      var frag = document.createDocumentFragment(), last = 0;
+      while (idx !== -1){
+        frag.appendChild(document.createTextNode(text.slice(last, idx)));
+        var m = document.createElement('mark');
+        m.textContent = text.substr(idx, q.length);
+        frag.appendChild(m);
+        last = idx + q.length;
+        idx = low.indexOf(q, last);
+      }
+      frag.appendChild(document.createTextNode(text.slice(last)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function runSearch(){
+    var q = (search.value || '').trim().toLowerCase();
+    clearBtn.style.display = q ? 'grid' : 'none';
+
+    if (!q){
+      clearHighlights();
+      allSections.forEach(function(s){ s.classList.remove('hidden'); });
+      links.forEach(function(a){ a.parentNode.classList.remove('hidden'); });
+      noRes.classList.remove('show');
+      update();
+      return;
+    }
+
+    // сбрасываем прошлую подсветку, работаем по чистому тексту
+    clearHighlights();
+
+    var found = 0;
+    allSections.forEach(function(s){
+      var txt = (s.textContent || '').toLowerCase();
+      var ok = txt.indexOf(q) !== -1;
+      s.classList.toggle('hidden', !ok);
+      var link = byId[s.id] ? byId[s.id].link : null;
+      if (link) link.classList.toggle('hidden', !ok);
+      if (ok){ found++; s.dataset.hl = '1'; }
+    });
+
+    // подсветка после показа — чтобы не ломать innerHTML оригиналами
+    allSections.forEach(function(s){
+      if (!s.classList.contains('hidden')) highlight(s, q);
+    });
+
+    // скрываем заголовки групп, если в них не осталось видимых ссылок
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-group'), function(g){
+      var vis = g.querySelectorAll('a:not(.hidden)');
+      g.classList.toggle('hidden', vis.length === 0);
+    });
+
+    noRes.classList.toggle('show', found === 0);
+    if (found > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+    update();
+  }
+
+  var t = null;
+  search.addEventListener('input', function(){
+    clearTimeout(t);
+    t = setTimeout(runSearch, 160);
+  });
+  search.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ search.value = ''; runSearch(); }
+  });
+  clearBtn.addEventListener('click', function(){
+    search.value = '';
+    runSearch();
+    search.focus();
+  });
+
+  /* ---------- «/» — фокус в поиск ---------- */
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (e.key === '/' && tag !== 'input' && tag !== 'textarea'){
+      e.preventDefault();
+      search.focus();
+    }
+  });
+
+  /* ---------- при печати: раскрыть все details ---------- */
+  window.addEventListener('beforeprint', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){
+      d.dataset.was = d.open ? '1' : '0';
+      d.open = true;
+    });
+  });
+  window.addEventListener('afterprint', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('details'), function(d){
+      if (d.dataset.was === '0') d.open = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

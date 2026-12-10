@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tencent Docs</title>
+    <style>
+        /* Базовые стили светлой темы */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* Левая боковая панель */
+        .sidebar {
+            width: 260px;
+            background-color: #f9fbfd;
+            border-right: 1px solid #e0e4e8;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Логотип */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #2b6cff, #5d94ff);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        /* Кнопки создания */
+        .btn-new {
+            background-color: #2b6cff;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: background 0.2s;
+        }
+        .btn-new:hover { background-color: #1a5aeb; }
+
+        .btn-upload {
+            background-color: white;
+            color: #333;
+            border: 1px solid #d0d5dd;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+        }
+        .btn-upload:hover { background-color: #f0f2f5; }
+
+        /* Навигационное меню */
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            color: #555;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+
+        .nav-item:hover { background-color: #eef1f5; }
+        .nav-item.active {
+            background-color: #e8f0fe;
+            color: #2b6cff;
+            font-weight: 600;
+        }
+
+        /* Нижняя часть с профилем и рекламой */
+        .bottom-section {
+            margin-top: auto;
+        }
+
+        .ad-banner {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .ad-image {
+            height: 100px;
+            background: linear-gradient(135deg, #fceabb, #f8b500);
+            position: relative;
+        }
+
+        .ad-image::after {
+            content: 'Реклама';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-size: 10px;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .ad-text {
+            padding: 10px;
+        }
+        .ad-text-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: #333;
+        }
+        .ad-text-desc {
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding-top: 15px;
+            border-top: 1px solid #e0e4e8;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+        .user-id {
+            font-size: 11px;
+            color: #888;
+        }
+        .profile-icon {
+            color: #888;
+            font-size: 18px;
+        }
+
+        /* Основная область (правая часть) */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            margin: 10px 10px 10px 0;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.02);
+            position: relative;
+        }
+
+        /* Верхняя панель */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            background-color: #f4f6f9;
+            border-radius: 20px;
+            padding: 8px 16px;
+            width: 300px;
+        }
+
+        .search-wrapper input {
+            border: none;
+            background: transparent;
+            outline: none;
+            margin-left: 8px;
+            width: 100%;
+            font-size: 13px;
+        }
+
+        .top-nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .top-nav-links span {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .top-nav-links span:hover { color: #2b6cff; }
+
+        .hamburger-menu {
+            font-size: 20px;
+            cursor: pointer;
+            color: #555;
+            margin-left: 10px;
+        }
+
+        /* Баннер привязки */
+        .bind-banner {
+            background-color: #ffffff;
+            border: 1px solid #e0e4e8;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px 8px 10px;
+            margin: 20px auto 0 auto;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .bind-icon {
+            width: 28px;
+            height: 28px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .bind-text {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .btn-bind {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .btn-bind:hover { background-color: #000; }
+
+        .bind-close {
+            color: #aaa;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        /* Центральная область с ИИ */
+        .ai-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .ai-logo {
+            font-size: 60px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .ai-logo::before, .ai-logo::after {
+            content: '✦';
+            position: absolute;
+            color: #333;
+            font-size: 20px;
+        }
+        .ai-logo::before { top: 10px; left: -10px; }
+        .ai-logo::after { bottom: 10px; right: -10px; }
+
+        .ai-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 30px;
+        }
+
+        /* Поле ввода */
+        .input-box {
+            width: 100%;
+            background-color: #ffffff;
+            border: 1px solid #e0e4e8;
+            border-radius: 16px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .input-box textarea {
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 15px;
+            color: #333;
+            width: 100%;
+            height: 80px;
+            background: transparent;
+            font-family: inherit;
+        }
+        .input-box textarea::placeholder { color: #aaa; }
+
+        .input-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .input-left { color: #888; font-size: 20px; cursor: pointer; }
+        .input-right { display: flex; align-items: center; gap: 15px; }
+        .input-right .mic { color: #888; font-size: 20px; cursor: pointer; }
+
+        .send-btn {
+            background-color: #e0e0e0;
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Кнопки быстрых действий */
+        .quick-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-chip {
+            background-color: #ffffff;
+            border: 1px solid #e0e4e8;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .action-chip:hover { border-color: #2b6cff; color: #2b6cff; background-color: #f8fbff; }
+
+        /* Нижний блок популярных инструментов */
+        .popular-tools {
+            width: 100%;
+            margin-top: 50px;
+        }
+
+        .tools-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tools-title {
+            color: #888;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .tools-more {
+            color: #aaa;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .tool-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e4e8;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .tool-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-color: #d0d5dd;
+        }
+
+        .tool-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+
+        .icon-blue { background-color: #2b6cff; }
+        .icon-red { background-color: #ff4d4f; }
+        .icon-green { background-color: #52c41a; }
+        .icon-cyan { background-color: #13c2c2; }
+
+        .tool-name {
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Левая панель -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">T</div>
+            <div class="logo-text">Tencent Docs</div>
+        </div>
+
+        <button class="btn-new">Новый</button>
+        <button class="btn-upload">Загрузить</button>
+
+        <div class="nav-menu">
+            <div class="nav-item active">
+                <span>🔄</span> Новая задача
+            </div>
+            <div class="nav-item">
+                <span>🕒</span> Недавние
+            </div>
+            <div class="nav-item">
+                <span>☁</span> Мои облачные документы
+            </div>
+            <div class="nav-item">
+                <span>🗑</span> Корзина
+            </div>
+            <div class="nav-item">
+                <span>💾</span> Хранилище
+            </div>
+        </div>
+
+        <div class="bottom-section">
+            <div class="ad-banner">
+                <div class="ad-image"></div>
+                <div class="ad-text">
+                    <div class="ad-text-title">Ведение бизнеса</div>
+                    <div class="ad-text-desc">Подробнее ></div>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">🐧</div>
+                <div class="user-info">
+                    <div class="user-name">Вадим_Жуйба</div>
+                    <div class="user-id">QQ: 2814602347</div>
+                </div>
+                <div class="profile-icon">⚙</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основная область -->
+    <div class="main-content">
+        
+        <!-- Верхняя панель -->
+        <div class="top-header">
+            <div class="search-wrapper">
+                <span style="color:#888;">🔍</span>
+                <input type="text" placeholder="Поиск документов">
+            </div>
+            <div class="top-nav-links">
+                <span>🕒 История</span>
+                <span>🎁 Бонусы</span>
+                <span>⚙ Настройки</span>
+                <div class="hamburger-menu">☰</div>
+            </div>
+        </div>
+
+        <!-- Баннер -->
+        <div class="bind-banner">
+            <div class="bind-icon">🤖</div>
+            <div class="bind-text">Привяжите Buddy One и делитесь кредитами WorkBuddy</div>
+            <button class="btn-bind">Привязать</button>
+            <div class="bind-close">✕</div>
+        </div>
+
+        <!-- Блок ИИ -->
+        <div class="ai-section">
+            <div class="ai-logo">📝</div>
+            <h1 class="ai-title">Привет, чем я могу помочь?</h1>
+
+            <div class="input-box">
+                <textarea placeholder="Задайте вопрос или опишите задачу..."></textarea>
+                <div class="input-actions">
+                    <div class="input-left">＋</div>
+                    <div class="input-right">
+                        <span class="mic">🎤</span>
+                        <button class="send-btn">➤</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="quick-actions">
+                <div class="action-chip"><span>📊</span> Создать PPT</div>
+                <div class="action-chip"><span>✍</span> Написать документ</div>
+                <div class="action-chip"><span>📈</span> Создать таблицу</div>
+                <div class="action-chip"><span>📋</span> Создать форму</div>
+                <div class="action-chip"><span>🌐</span> Создать веб-страницу</div>
+                <div class="action-chip"><span>📉</span> Анализ данных</div>
+            </div>
+
+            <!-- Популярные инструменты -->
+            <div class="popular-tools">
+                <div class="tools-header">
+                    <div class="tools-title">Популярные инструменты ⌄</div>
+                    <div class="tools-more">Ещё</div>
+                </div>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon icon-blue">W</div>
+                        <div class="tool-name">PDF в Word</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon icon-red">P</div>
+                        <div class="tool-name">Редактор PDF</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon icon-green">X</div>
+                        <div class="tool-name">Картинка в Excel</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon icon-blue">T</div>
+                        <div class="tool-name">Картинка в текст</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon icon-red">I</div>
+                        <div class="tool-name">Картинка в PDF</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon icon-cyan">A</div>
+                        <div class="tool-name">Аудио в текст</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon icon-blue">R</div>
+                        <div class="tool-name">Помощник по резюме</div>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon icon-blue">F</div>
+                        <div class="tool-name">Файл в картинку</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQ Настройки - Разрешения</title>
+    <style>
+        /* Базовые стили темной темы QQ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background-color: #181818;
+            color: #d1d1d1;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        /* Левое меню */
+        .sidebar {
+            width: 220px;
+            background-color: #202020;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #2a2a2a;
+            padding-top: 10px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #a0a0a0;
+            transition: background 0.2s;
+        }
+
+        .sidebar-item:hover { background-color: #2a2a2a; }
+        .sidebar-item.active {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            border-left: 3px solid #0099ff;
+            padding-left: 17px;
+        }
+        .sidebar-item span.icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 12px;
+            text-align: center;
+        }
+
+        /* Контентная часть */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #181818;
+        }
+
+        .header {
+            padding: 20px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+        }
+
+        /* Скроллбар */
+        .scroll-area::-webkit-scrollbar { width: 8px; }
+        .scroll-area::-webkit-scrollbar-track { background: #181818; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+        /* Группы настроек */
+        .section-title {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .settings-group {
+            background-color: #222222;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .setting-item:last-child { border-bottom: none; }
+
+        .setting-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .setting-title {
+            color: #e0e0e0;
+            font-size: 13px;
+        }
+
+        .setting-desc {
+            color: #777;
+            font-size: 11px;
+        }
+
+        /* Выпадающие списки */
+        .select {
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            color: #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+            min-width: 200px;
+        }
+
+        /* Кнопки */
+        .btn {
+            background-color: transparent;
+            border: 1px solid #555;
+            color: #ccc;
+            padding: 6px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .btn.disabled {
+            color: #555;
+            border-color: #333;
+            cursor: not-allowed;
+        }
+
+        .btn.disabled:hover {
+            background-color: transparent;
+            color: #555;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            padding: 10px 20px 20px 20px;
+            justify-content: flex-end;
+        }
+
+        /* Стили для списка устройств */
+        .device-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            cursor: pointer;
+        }
+        
+        .device-item:hover {
+            background-color: #2a2a2a;
+        }
+
+        .device-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .device-name {
+            color: #e0e0e0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #00c853;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .device-status {
+            color: #888;
+            font-size: 11px;
+            padding-left: 24px; /* Отступ под иконку телефона */
+        }
+        
+        .device-time {
+            color: #666;
+            font-size: 11px;
+            padding-left: 24px;
+        }
+
+        .arrow {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .icon-phone {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 1px solid #888;
+            border-radius: 3px;
+            position: relative;
+            margin-right: 4px;
+        }
+        
+        .icon-phone::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 1px;
+            background-color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Левое меню -->
+    <div class="sidebar">
+        <div class="sidebar-item"><span class="icon">⚙</span> Общие</div>
+        <div class="sidebar-item"><span class="icon">🔔</span> Уведомления</div>
+        <div class="sidebar-item"><span class="icon">📁</span> Управление хранилищем</div>
+        <div class="sidebar-item"><span class="icon">📞</span> Аудио/Видео звонки</div>
+        <div class="sidebar-item"><span class="icon">⌨</span> Горячие клавиши</div>
+        <div class="sidebar-item active"><span class="icon">👤</span> Разрешения</div>
+        <div class="sidebar-item"><span class="icon">🔑</span> Настройки входа</div>
+        <div class="sidebar-item"><span class="icon">🔗</span> Привязка и авторизация</div>
+        <div class="sidebar-item"><span class="icon">🎨</span> Супер-палитра</div>
+        <div class="sidebar-item"><span class="icon">ℹ</span> О QQ</div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content">
+        <div class="header">Настройки разрешений</div>
+        
+        <div class="scroll-area">
+            
+            <!-- Секция: Приватность -->
+            <div class="section-title">Приватность</div>
+            <div class="settings-group">
+                <div class="setting-item" style="border-bottom: none; padding-bottom: 8px;">
+                    <span class="setting-title">Способ подтверждения при добавлении в друзья</span>
+                    <select class="select">
+                        <option>Требуется проверка информации</option>
+                        <option>Разрешить всем</option>
+                        <option>Запретить добавление</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button class="btn disabled">Восстановить по умолчанию</button>
+                    <button class="btn disabled">Применить</button>
+                </div>
+            </div>
+
+            <!-- Секция: Удаленный доступ к компьютеру -->
+            <div class="section-title">Удаленный доступ к компьютеру</div>
+            <div class="settings-group">
+                <!-- Список подключенных устройств -->
+                <div class="device-item">
+                    <div class="device-info">
+                        <div class="device-name">
+                            <span class="icon-phone"></span> iPhone14,7
+                        </div>
+                        <div class="device-status">
+                            <span class="status-dot"></span> В сети (iPhone 14)
+                        </div>
+                        <div class="device-time">
+                            2026/11/18 19:37
+                        </div>
+                    </div>
+                    <span class="arrow">›</span>
+                </div>
+            </div>
+
+            <!-- Секция: Авторизованные каталоги -->
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Авторизованные каталоги компьютера</span>
+                        <span class="setting-desc">/Мой компьютер</span>
+                    </div>
+                    <button class="btn">Изменить</button>
+                </div>
+            </div>
+
+            <!-- Секция: Поддержание работы ПК -->
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-text">
+                        <span class="setting-title">Поддерживать работу компьютера</span>
+                        <span class="setting-desc">После включения доступ к файлам возможен даже при выключенном мониторе (рекомендуется подключить питание)</span>
+                    </div>
+                    <select class="select" style="min-width: 120px;">
+                        <option>Никогда</option>
+                        <option>Всегда</option>
+                        <option>Только при подключении к сети</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

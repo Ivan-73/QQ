@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQ - Главная панель</title>
+    <style>
+        /* Базовые стили темной темы QQ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #181818; /* Фон всего окна (будто чат справа) */
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 13px;
+        }
+
+        /* Левая панель (Сайдбар) */
+        .sidebar {
+            width: 330px; /* Ширина панели контактов */
+            background-color: #1e1e1e;
+            display: flex;
+            height: 100%;
+            border-right: 1px solid #111;
+        }
+
+        /* Самая узкая полоска с иконками слева */
+        .nav-rail {
+            width: 55px;
+            background-color: #181818;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            border-right: 1px solid #2a2a2a;
+            justify-content: space-between;
+        }
+
+        .nav-icons-top, .nav-icons-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+        }
+
+        .nav-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #888;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
+
+        .nav-icon:hover {
+            background-color: #2a2a2a;
+            color: #ccc;
+        }
+
+        .nav-icon.active {
+            color: #0099ff;
+            background-color: rgba(0, 153, 255, 0.1);
+        }
+
+        /* Основная панель контактов */
+        .contact-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: #1e1e1e;
+        }
+
+        /* Шапка профиля */
+        .profile-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #fff; /* Заглушка для аватара */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .username {
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .edit-signature {
+            color: #888;
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+        .edit-signature:hover { text-decoration: underline; }
+
+        /* Поиск */
+        .search-bar {
+            padding: 10px 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 6px 10px;
+        }
+
+        .search-input-wrapper input {
+            background: transparent;
+            border: none;
+            color: #ddd;
+            outline: none;
+            width: 100%;
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+        .add-btn {
+            width: 28px;
+            height: 28px;
+            background-color: #2a2a2a;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .add-btn:hover { background-color: #333; }
+
+        /* Кнопка менеджера друзей */
+        .friend-manager-btn {
+            margin: 5px 15px 15px 15px;
+            padding: 8px 0;
+            background-color: transparent;
+            border: 1px solid #444;
+            color: #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .friend-manager-btn:hover { background-color: #2a2a2a; }
+
+        /* Список контактов */
+        .contact-list {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 60px; /* Место под нижнее меню */
+        }
+
+        .contact-list::-webkit-scrollbar { width: 6px; }
+        .contact-list::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            cursor: pointer;
+            color: #ddd;
+        }
+        .list-item:hover { background-color: #2a2a2a; }
+
+        .list-item-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .arrow {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .count {
+            color: #888;
+            font-size: 11px;
+        }
+
+        /* Табы (Друзья / Группы) */
+        .tabs {
+            display: flex;
+            margin: 10px 15px;
+            background-color: #222;
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 6px 0;
+            color: #888;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .tab.active {
+            background-color: #333;
+            color: #fff;
+        }
+
+        /* Нижнее меню */
+        .bottom-menu {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            width: 220px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 1px solid #333;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* Верхняя часть меню (иконки) */
+        .menu-top-icons {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .menu-icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        .menu-icon-item:hover { color: #fff; }
+        .menu-icon-item .icon { font-size: 18px; }
+
+        /* Список пунктов меню */
+        .menu-list {
+            padding: 5px 0;
+        }
+
+        .menu-item {
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .menu-item:hover { background-color: #333; color: #fff; }
+        .menu-item .icon { width: 16px; text-align: center; font-size: 14px; }
+        
+        .menu-item-right {
+            margin-left: auto;
+            color: #666;
+            font-size: 12px;
+        }
+
+        /* Имитация нижней панели (за пределами выпадающего меню) */
+        .bottom-rail-icons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            color: #888;
+            font-size: 20px;
+            margin-top: auto;
+            padding-bottom: 20px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .bottom-rail-icons div:hover { color: #ccc; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Основной контейнер левой панели -->
+    <div class="sidebar">
+        
+        <!-- Узкая панель с иконками -->
+        <div class="nav-rail">
+            <!-- Верхние иконки -->
+            <div class="nav-icons-top">
+                <div class="nav-icon" style="font-size:16px;">QQ</div>
+                <div class="nav-icon active">💬</div> <!-- Чат -->
+                <div class="nav-icon">👤</div> <!-- Контакты -->
+                <div class="nav-icon">⭐</div> <!-- Избранное -->
+                <div class="nav-icon">#</div> <!-- Каналы -->
+                <div class="nav-icon">📺</div> <!-- Видео -->
+                <div class="nav-icon">₽</div> <!-- Мини-программы -->
+                <div class="nav-icon">📄</div> <!-- Документы -->
+                <div class="nav-icon">🎮</div> <!-- Игры -->
+                <div class="nav-icon">👑</div> <!-- VIP -->
+                <div class="nav-icon" style="font-size: 16px;">⋮⋮</div>
+            </div>
+            
+            <!-- Нижние иконки (на самом деле они внизу, но здесь сгруппированы для простоты) -->
+            <div class="bottom-rail-icons">
+                <div>✉️</div>
+                <div>📱</div>
+                <div>☰</div>
+            </div>
+        </div>
+
+        <!-- Панель контактов -->
+        <div class="contact-panel">
+            
+            <!-- Шапка профиля -->
+            <div class="profile-header">
+                <div class="avatar">🐧</div>
+                <div class="profile-info">
+                    <span class="username">瓦季姆_瑞八</span>
+                    <span class="edit-signature">Редактировать подпись</span>
+                </div>
+            </div>
+
+            <!-- Поиск и добавление -->
+            <div class="search-bar">
+                <div class="search-input-wrapper">
+                    <span style="color:#888;">🔍</span>
+                    <input type="text" placeholder="Поиск">
+                </div>
+                <div class="add-btn">+</div>
+            </div>
+
+            <!-- Кнопка Менеджер друзей -->
+            <button class="friend-manager-btn">
+                👥 Менеджер друзей
+            </button>
+
+            <!-- Список контактов -->
+            <div class="contact-list">
+                <div class="list-item">
+                    <span class="list-item-title">Новые друзья</span>
+                    <span class="arrow">›</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-item-title">Новые группы</span>
+                    <span class="arrow">›</span>
+                </div>
+
+                <!-- Табы -->
+                <div class="tabs">
+                    <div class="tab active">Друзья</div>
+                    <div class="tab">Группы</div>
+                </div>
+
+                <div class="list-item">
+                    <span class="list-item-title"><span class="arrow">›</span> Мои устройства</span>
+                    <span class="count">1</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-item-title"><span class="arrow">›</span> Боты</span>
+                    <span class="count">2</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-item-title"><span class="arrow">›</span> Особое внимание</span>
+                    <span class="count">0/0</span>
+                </div>
+                <div class="list-item">
+                    <span class="list-item-title"><span class="arrow">›</span> Мои друзья</span>
+                    <span class="count">4/7</span>
+                </div>
+            </div>
+
+            <!-- Выпадающее меню (которое открыто на скриншоте) -->
+            <div class="bottom-menu">
+                <div class="menu-top-icons">
+                    <div class="menu-icon-item">
+                        <span class="icon">🔖</span>
+                        <span>Избранное</span>
+                    </div>
+                    <div class="menu-icon-item">
+                        <span class="icon">📁</span>
+                        <span>Файлы</span>
+                    </div>
+                    <div class="menu-icon-item">
+                        <span class="icon">👕</span>
+                        <span>Палитра</span>
+                    </div>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item">
+                        <span class="icon">📋</span> Управление историей чатов
+                    </div>
+                    <div class="menu-item">
+                        <span class="icon">🔄</span> Проверить обновления
+                    </div>
+                    <div class="menu-item">
+                        <span class="icon">❓</span> Помощь
+                        <span class="menu-item-right">›</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="icon">🔒</span> Блокировка
+                    </div>
+                    <div class="menu-item">
+                        <span class="icon">⚙</span> Настройки
+                    </div>
+                    <div class="menu-item">
+                        <span class="icon">🚪</span> Выйти из аккаунта
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
